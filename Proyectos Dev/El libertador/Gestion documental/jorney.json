@@ -1,0 +1,176 @@
+{
+    "id": 183,
+    "mesVencimientoPoliza": "October/2025",
+    "poliza": 5010001931302,
+    "asegurado": "MARIA CONSUELO DE VENGOECHEA RODRIGUEZ",
+    "tipoDocumento": "CC",
+    "documento": 35459923,
+    "vigencia": "2024-10-01",
+    "vencimiento": "    ",
+    "canon": 4426080,
+    "admon": 940000,
+    "valorAsegSep": 2000000,
+    "valorAsegDyf": 1300000,
+    "direccionRiesgo": "CL 93B 12 30 OF 301 Y OF 302",
+    "solicitud": 10697870,
+    "telefono1": 3166206756,
+    "celular": 3166206756,
+    "email": "cvengoechea@icloud.com",
+    "destinoInmueble": "COMERCIO",
+    "segmento": "INMOBILIARIA",
+    "nuevoCanon": 4656236.16,
+    "nuevoValorAsegurado": 5596236.16,
+    "vigenciaNPoliza": "",
+    "vencimientoNPoliza": "",
+    "motivoNoRenovacion": "",
+    "PolizaRenovacion": "",
+    "sarlaft": "VENCIDO",
+    "fechaUltimoSarlaft": "2018-12-14T05:00:00.000Z",
+    "renovarSarlaft": "SI",
+    "costo": "",
+    "valorPagado": "",
+    "fechaDePago": "",
+    "observacionPagos": "",
+    "EmailBrIn": "s.rivera@naigaviria.com",
+    "NombreBrIn": "JUAN GAVIRIA RESTREPO & CIA S.A.S",
+    "IdBrIn": 135,
+    "TelIdBrIn": 135
+}
+
+{
+  "JorneyComunicaciones": [
+    // -------------------------------------------------------------------------
+    // ETAPA 0: PREVENCIÓN - PRÓXIMO A VENCER (Antes del 2025-10-01)
+    // Objetivo: Renovación preventiva. Tipo de mensaje: Próximo a Vencer.
+    // -------------------------------------------------------------------------
+    {
+      "etapa": 0.1,
+      "nombre": "ProntoVencer_30D",
+      "fecha": "2025-09-01",
+      "tipoMensaje": "Próximo a Vencer - 30 Días",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "env",
+      "logica": "30 días antes del vencimiento. Alerta inicial."
+    },
+    {
+      "etapa": 0.2,
+      "nombre": "ProntoVencer_15D",
+      "fecha": "2025-09-16",
+      "tipoMensaje": "Próximo a Vencer - 15 Días",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "PendienteEnvio",
+      "logica": "15 días antes del vencimiento. Seguimiento y cotización."
+    },
+    {
+      "etapa": 0.3,
+      "nombre": "ProntoVencer_7D",
+      "fecha": "2025-09-24",
+      "tipoMensaje": "Última Semana para Renovación",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "PendienteEnvio",
+      "logica": "7 días antes del vencimiento. Urgencia moderada."
+    },
+    {
+      "etapa": 0.4,
+      "nombre": "ProntoVencer_3D",
+      "fecha": "2025-09-28",
+      "tipoMensaje": "Última Oportunidad Pre-Vencimiento",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "PendienteEnvio",
+      "logica": "3 días antes del vencimiento. Urgencia alta. Cierre de gestión preventiva."
+    },
+    // -------------------------------------------------------------------------
+    // ETAPA 1: GESTIÓN DE LA INMOBILIARIA  O EL BROKER(Máx. 15 días post-vencimiento)
+    // Objetivo: Que la inmobiliaria renueve. Tipo de mensaje: Vencimiento.
+    // -------------------------------------------------------------------------
+    {
+      "etapa": 1.1,
+      "nombre": "PostVencer_7D_Inmob",
+      "fecha": "2025-10-01",
+      "tipoMensaje": "Póliza Vencida - Recordatorio a Inmobiliaria",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "Enviado",
+      "logica": "7 días post-vencimiento (2025-10-01). Inicio de gestión post-vencimiento."
+    },
+    {
+      "etapa": 1.2,
+      "nombre": "PostVencer_11D_Inmob",
+      "fecha": "2025-10-7",
+      "tipoMensaje": "Vencimiento Urgente - Inmobiliaria",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "Enviado",
+      "logica": "11 días post-vencimiento. Seguimiento final a Inmobiliaria."
+    },
+    {
+      "etapa": 1.3,
+      "nombre": "PostVencer_15D_Inmob",
+      "fecha": "2025-10-11",
+      "tipoMensaje": "Aviso Cierre Gestión Inmobiliaria",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "Enviado",
+      "logica": "15 días post-vencimiento. Última oportunidad Inmobiliaria."
+    },
+    {
+      "etapa": 1.4,
+      "nombre": "Transicion_Asesora",
+      "fecha": "2025-10-15",
+      "tipoMensaje": "Notificación de Asignación a Asesora Interna",
+      "destinatario": "Inmobiliaria (Broker)",
+      "estado": "Enviado/Transicion",
+      "logica": "Aviso de cierre de gestión Inmobiliaria y paso a gestión directa."
+    },
+    // -------------------------------------------------------------------------
+    // ETAPA 2: GESTIÓN DE ASESORA INTERNA (Máx. 2 meses post-vencimiento)
+    // Objetivo: Renovación con el propietario. Tipo de mensaje: Renovación tardía.
+    // -------------------------------------------------------------------------
+    {
+      "etapa": 2.1,
+      "nombre": "DirectoPropietario_1",
+      "fecha": "2025-10-25",
+      "tipoMensaje": "Oportunidad de Renovación Directa - Propietario",
+      "destinatario": "Propietario (Asegurado)",
+      "estado": "PendienteEnvio",
+      "logica": "Asignación a asesora, 5 días después del cierre de la Etapa 1."
+    },
+    {
+      "etapa": 2.2,
+      "nombre": "DirectoPropietario_2",
+      "fecha": "2025-11-10",
+      "tipoMensaje": "Seguimiento Final Renovación",
+      "destinatario": "Propietario (Asegurado)",
+      "estado": "PendienteEnvio",
+      "logica": "40 días post-vencimiento. Último intento de renovación."
+    },
+    {
+      "etapa": 2.3,
+      "nombre": "CierreRenovacion_60D",
+      "fecha": "2025-11-28",
+      "tipoMensaje": "Cierre de Oportunidad de Renovación",
+      "destinatario": "Propietario (Asegurado)",
+      "estado": "PendienteEnvio/Transicion",
+      "logica": "60 días (2 meses) post-vencimiento. Aviso de que la póliza ya no puede renovarse."
+    },
+    // -------------------------------------------------------------------------
+    // ETAPA 3: PÓLIZA NUEVA (Después de 2 meses post-vencimiento)
+    // Objetivo: Venta de un producto nuevo. Tipo de mensaje: Adquisición.
+    // -------------------------------------------------------------------------
+    {
+      "etapa": 3.1,
+      "nombre": "CrossSell_NuevaPoliza_1",
+      "fecha": "2025-12-15",
+      "tipoMensaje": "Oferta de Nueva Póliza de Arriendo/Hogar",
+      "destinatario": "Propietario (Asegurado)",
+      "estado": "PendienteEnvio",
+      "logica": "Oferta de producto nuevo, 15 días después del cierre de la ventana de renovación."
+    },
+    {
+      "etapa": 3,
+      "nombre": "CrossSell_NuevaPoliza_2",
+      "fecha": "2026-01-15",
+      "tipoMensaje": "Seguimiento de Interés en Nueva Póliza",
+      "destinatario": "Propietario (Asegurado)",
+      "estado": "PendienteEnvio",
+      "logica": "Seguimiento a la oferta de un producto nuevo."
+    }
+  ]
+}

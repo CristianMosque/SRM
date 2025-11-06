@@ -1,0 +1,400 @@
+    <div class="modal fade" id="modalGestionRenovaciones" tabindex="-1" aria-labelledby="modalGestionRenovacionesLabel"
+      aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg">
+
+          <div class="modal-header" style="
+                padding: 0.75rem 1rem;
+                border-bottom: none;
+                background: #f0f4f8; /* Color minimalista y limpio */
+                border-radius: 8px 8px 0 0;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;">
+
+            <div class="d-flex align-items-center" style="flex-grow: 1; margin-right: 1rem;">
+              <h5 class="modal-title" id="modalGestionRenovacionesLabel"
+                style="font-weight: 700; font-size: 1.25rem; color: #34495e; user-select: none; margin-bottom: 0;">
+               Renovación de Póliza de Arrendamiento
+              </h5>
+              <span id="db_ESTADO_CLIENTE" class="badge bg-warning ms-3" style="font-size: 0.8rem;">Pendiente</span>
+            </div>
+
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body p-0" style="background-color: #f9fafb;">
+            <div class="container-fluid p-0">
+              <div class="row g-0">
+
+                <div class="col-xl-8 col-lg-7" style="border-right: 1px solid #eee;">
+                  <div class="p-4" style="overflow-y: auto; max-height: 80vh;">
+
+             <div class="mb-4 pb-3 border-bottom">
+    <div class="row g-3">
+
+        <div class="col-md-6 d-flex align-items-center">
+            <div class="me-3"
+                style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; font-weight: 600; flex-shrink: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <span id="db_INICIALES">MR</span>
+            </div>
+            <div>
+                <h4 class="mb-0" id="db_ASEGURADO"
+                    style="font-weight: 700; color: var(--dark-color); font-size: 1.6rem;">María Rodríguez
+                </h4>
+                <p class="mb-0 text-muted" style="font-size: 0.9rem;">
+                    <strong id="db_TIPO_DOCUMENTO">CC</strong>: <span id="db_DOCUMENTO">51947853</span></p>
+                <p class="mb-0 text-muted" style="font-size: 0.8rem;">Correo:
+                    <span id="db_CORREO_ALTERNO">LIGIAGOMEZ810@HOTMAIL.COM</span></p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-grid gap-2" style="font-size: 0.9rem;">
+                
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted"><i class="fas fa-mobile-alt me-2"></i>Celular:</span>
+                    <strong id="db_CELULAR">312 345 678</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted"><i class="fas fa-phone me-2"></i>Teléfono Fijo:</span>
+                    <strong id="db_TELEFONO1">+34 612 345 678</strong>
+                </div>
+           
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted"><i class="fas fa-map-marker-alt me-2"></i>Dirección Riesgo:</span>
+                    <strong id="db_DIRECCION_RIESGO" class="text-end" style="max-width: 60%;">CL 22 SUR 16 68</strong>
+                </div>
+
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+                    <div class="row mb-4">
+                      <div class="col-md-4">
+                        <div class="card card-stats border-0 shadow-sm flex-fill h-100 p-3 text-center">
+                          <span class="text-primary fs-3 fw-bold" id="db_DIAS">3</span>
+                          <small class="text-muted text-uppercase fw-bold">Días Restantes</small>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="card card-stats border-0 shadow-sm flex-fill h-100 p-3 text-center">
+                          <span class="text-success fs-3 fw-bold" id="db_VALOR_ASEG_PRINCIPAL">€12.5K</span>
+                          <small class="text-muted text-uppercase fw-bold">Valor Asegurado</small>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="card card-stats border-0 shadow-sm flex-fill h-100 p-3 text-center">
+                          <span class="text-info fs-3 fw-bold" id="db_SEGMENTO">Premium</span>
+                          <small class="text-muted text-uppercase fw-bold">Segmento</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+
+                      <div class="col-md-6">
+                        <div class="card border shadow-sm h-100">
+                          <div class="card-body p-3">
+                            <h6 class="card-title mb-3 fw-bold text-primary" style="font-size: 1rem;">
+                              <i class="fas fa-home me-2"></i>Detalles de la Póliza
+                            </h6>
+                            <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Póliza No.</small><strong id="db_POLIZA">5010002347801</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Aseguradora</small><strong id="db_Aseguradora">Birviescas</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Solicitud No.</small><strong id="db_SOLICITUD">7612676</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Destino Inmueble</small><strong id="db_DESTINO_INMUEBLE">7612676</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Vigencia</small><strong id="db_VIGENCIA">1/9/2024</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1">
+                                <small class="text-muted">Vencimiento</small><strong id="db_VENCIMIENTO">1/9/2025</strong>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="card border shadow-sm h-100">
+                          <div class="card-body p-3">
+                            <h6 class="card-title mb-3 fw-bold" style="color: var(--success-color); font-size: 1rem;">
+                              <i class="fas fa-file-invoice-dollar me-2"></i>Valores y Primas
+                            </h6>
+                            <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Canon Antiguo</small><strong id="db_CANON_ACTUAL">$8.359.322</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Canon Nuevo</small><strong class="text-success fw-bold" id="db_NUEVO_CANON_INFO">$8.794.007</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Adm. Actual</small><strong id="db_ADMON">2000000</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Tasa Póliza</small><strong id="db_TASA">2.1</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Valor Aseg. SEP</small><strong id="db_VALOR_ASEG_SEP">2000000</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1">
+                                <small class="text-muted">Valor Aseg. DYF</small><strong id="db_VALOR_ASEG_DYF">N/A</strong>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="card border shadow-sm h-100">
+                          <div class="card-body p-3">
+                            <h6 class="card-title mb-3 fw-bold text-warning" style="font-size: 1rem;">
+                              <i class="fas fa-chart-line me-2"></i>Detalles Clave de Renovación
+                            </h6>
+                            <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Estado Actual</small><strong id="db_ESTADO_CLIENTE_CARD">Expedido</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Segmento</small><strong id="db_SEGMENTO">PROPIETARIOS</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Nueva Poliza</small><strong id="db_MOTIVO_NO_RENOVACION">N/A</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Valor Pagado</small><strong id="ValorPagado">N/A</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Numero de Renovaciones</small><strong id="db_MOTIVO_NO_RENOVACION">N/A</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Motivo No Renov.</small><strong id="db_MOTIVO_NO_RENOVACION">N/A</strong>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="card border shadow-sm h-100">
+                          <div class="card-body p-3 d-flex flex-column">
+                            <h6 class="card-title mb-3 fw-bold text-secondary" style="font-size: 1rem;">
+                              <i class="fas fa-shield-alt me-2"></i>Validación Sarlaft
+                            </h6>
+
+                            <ul class="list-unstyled mb-3 flex-grow-1" style="font-size: 0.9rem;">
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Sarlaft</small>
+                                <strong id="db_SARLAFT">ACTUALIZADO</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Último Sarlaft</small>
+                                <strong id="db_FECHA_ULTIMO_SARLAFT">2024/08/12</strong>
+                              </li>
+                              <li class="d-flex justify-content-between py-1 border-bottom">
+                                <small class="text-muted">Renovar Sarlaft</small>
+                                <strong id="db_RENOVAR_SARLAFT">NO</strong>
+                              </li>
+                            </ul>
+
+                            <!-- Footer con botón centrado -->
+                            <div class="text-center mt-auto">
+                              <button id="consultaSarlaft" class="btn btn-info px-4">
+          <i class="fas fa-search me-2"></i> Consultar Sarlaft
+        </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+
+                      <div class="card-header d-flex justify-content-between align-items-center bg-light border-bottom">
+                        <h5 class="card-title mb-0" style="color: var(--dark-color);">
+                          <i class="fas fa-sticky-note me-2"></i>Observaciones y Notas del Asesor
+                        </h5>
+                      </div>
+
+                      <div class="card-body bg-white p-3">
+
+                        <div class="mb-4">
+                          <label for="inputAsesorObservacion" class="form-label fw-bold text-secondary">Añadir nueva observación</label>
+                          <textarea class="form-control" id="inputAsesorObservacion" rows="3" placeholder="Escribe aquí las notas clave de la interacción con el cliente..." style="resize: vertical;"></textarea>
+                          <div class="d-flex justify-content-end mt-2">
+                            <button id="btnGuardarNuevaObservacion" class="btn btn-primary btn-sm" onclick="guardarObservacionAsesor()">
+                    <i class="fas fa-plus me-1"></i> Guardar Nota
+                </button>
+                          </div>
+                        </div>
+
+                        <h6 class="fw-bold mb-3" style="color: var(--primary-color);">
+                          <i class="fas fa-history me-1"></i> Historial de Notas
+                        </h6>
+
+                        <div class="table-responsive"
+                          style="max-height: 200px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px;">
+                          <table class="table table-sm table-hover mb-0">
+                            <thead>
+                              <tr style="background-color: var(--surface);">
+                                <th class="text-muted" style="width: 30%; border-top: none;">Fecha</th>
+                                <th class="text-muted" style="width: 70%; border-top: none;">Observación</th>
+                              </tr>
+                            </thead>
+                            <tbody id="tablaHistorialObservaciones">
+                              <tr>
+                                <td class="text-muted" style="font-size: 0.85rem;">25/08/2025 10:30 AM</td>
+                                <td style="font-size: 0.85rem;">Cliente satisfecho, mencionó interés en upselling.</td>
+                              </tr>
+                              <tr>
+                                <td class="text-muted" style="font-size: 0.85rem;">24/08/2025 04:00 PM</td>
+                                <td style="font-size: 0.85rem;">Envío de cotización con nuevo canon. Pide seguimiento el
+                                  lunes.</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-5 bg-light p-4">
+                  <h5 class="fw-bold mb-3" style="color: var(--dark-color);">Acciones de Renovación</h5>
+                  <p class="text-muted mb-4" style="font-size: 0.9rem;">Selecciona la acción a realizar con este
+                    cliente:</p>
+
+                  <div class="card mb-3 shadow-sm action-card" id="card-renovar" onclick="selectAction('renovar', this)"
+                    style="cursor: pointer; border: 2px solid #eee;">
+                    <div class="card-body p-3">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="me-3 p-2 rounded-2"
+                          style="background: var(--success-color); color: white; font-size: 1.25rem;">
+                          <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">Renovar Poliza</h6>
+                      </div>
+                      <p class="mb-0 text-muted" style="font-size: 0.85rem;">Cliente acepta renovación con las
+                        condiciones actuales o mejores. Confirmar términos y procesar renovación.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-3 shadow-sm action-card" id="card-postponer"
+                    onclick="selectAction('postponer', this)" style="cursor: pointer; border: 2px solid #eee;">
+                    <div class="card-body p-3">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="me-3 p-2 rounded-2"
+                          style="background: var(--warning-color); color: var(--dark-color); font-size: 1.25rem;">
+                          <i class="fas fa-clock"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">Postponer Decisión</h6>
+                      </div>
+                      <p class="mb-0 text-muted" style="font-size: 0.85rem;">Cliente necesita más tiempo para decidir.
+                        Programar seguimiento y establecer nueva fecha de contacto.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4 shadow-sm action-card" id="card-cancelar"
+                    onclick="selectAction('cancelar', this)" style="cursor: pointer; border: 2px solid #eee;">
+                    <div class="card-body p-3">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="me-3 p-2 rounded-2"
+                          style="background: var(--danger-color); color: white; font-size: 1.25rem;">
+                          <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">No Renovar</h6>
+                      </div>
+                      <p class="mb-0 text-muted" style="font-size: 0.85rem;">Cliente decide no renovar el servicio.
+                        Documentar motivos y proceder con el cierre del contrato.</p>
+                    </div>
+                  </div>
+
+                  <div id="actionForm" style="display: none; border-top: 1px solid #eee; padding-top: 20px;">
+
+                    <div class="mb-3" id="group-nuevo-canon">
+                      <label class="form-label fw-bold" for="db_NUEVO_CANON">Nuevo Canon Acordado</label>
+                      <input type="number" class="form-control" id="db_NUEVO_CANON" placeholder="Ingresa el nuevo canon (solo para renovación)">
+                    </div>
+
+                    <div class="mb-3" id="group-nueva-administracion">
+                      <label class="form-label fw-bold" for="db_NUEVA_ADMINISTRACION">Nueva Administración Acordada</label>
+                      <input type="number" class="form-control" id="db_NUEVA_ADMINISTRACION" placeholder="Ingresa el valor de la nueva administración">
+                    </div>
+
+                    <div class="mb-3" id="group-followupDate">
+                      <label class="form-label fw-bold" for="db_FECHA_SEGUIMIENTO">Fecha de Seguimiento / Próx. Contacto</label>
+                      <input type="date" class="form-control" id="db_FECHA_SEGUIMIENTO">
+                    </div>
+
+                    <div class="mb-3" id="group-motivo-no-renovacion" style="display: none;">
+                      <label class="form-label fw-bold" for="db_MOTIVO_NO_RENOVACION">Motivo de No Renovación</label>
+                      <select class="form-select" id="db_MOTIVO_NO_RENOVACION">
+                                        <option value="" disabled selected>Selecciona un motivo</option>
+                                        <option value="precio">Precio</option>
+                                        <option value="competencia">Competencia</option>
+                                        <option value="servicio">Problemas de servicio</option>
+                                        <option value="inmueble_desocupado">Inmueble desocupado</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                      <input type="hidden" id="db_VALIDACION_MOTIVOS_NO_RENOVACION" value="">
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label fw-bold" for="db_CONVERSACION_RENOVACION">Conversación y Notas Adicionales</label>
+                      <textarea class="form-control" id="db_CONVERSACION_RENOVACION" rows="3" placeholder="Detalles de la llamada, acuerdos o motivos de la decisión."></textarea>
+                    </div>
+
+                    <input type="hidden" id="db_VALIDACION_RENOVACION" value="">
+                    <input type="hidden" id="db_CONTACTO" value="SI">
+                    <input type="hidden" id="db_VALIDACION_CONTACTO_FINAL" value="OK">
+
+                  </div>
+
+                  <div class="d-flex gap-2 mt-4 pt-3 border-top">
+                    <button class="btn btn-secondary flex-fill" onclick="closeModal()">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                    <button class="btn btn-primary flex-fill" onclick="saveAction()">
+                                    <i class="fas fa-save"></i> Guardar Gestión
+                                </button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-0 bg-white d-flex justify-content-between align-items-center">
+            <div>
+              <button type="button" id="BtnLeadAnteriorRenovaciones" class="btn btn-secondary me-2 fw-bold" style="min-width: 140px;">
+                        <i class="fas fa-arrow-left"></i> Lead Anterior
+                    </button>
+              <button type="button" id="BtnLeadSiguienteRenovaciones" class="btn btn-primary fw-bold" style="min-width: 140px;">
+                        Lead Siguiente <i class="fas fa-arrow-right"></i>
+                    </button>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline-danger fw-bold" data-bs-dismiss="modal" style="min-width: 100px;">
+                        Cerrar
+                    </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>

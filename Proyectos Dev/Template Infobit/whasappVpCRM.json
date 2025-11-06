@@ -1,0 +1,28 @@
+{
+    "name": "tablero_crm_libertador_1",
+    "language": "es_MX",
+    "category": "MARKETING",
+    "structure": {
+        "body": {
+            "text": "¡Hola {{1}}! 👋\n\nAquí tienes el informe del CRM El Libertador.\n\n¡Que tengas un excelente día! ☀️",
+            "examples": [
+                "Laura Zapata"
+            ]
+        },
+        "buttons": [
+            {
+                "type": "URL",
+                "text": "Ver Tablero",
+                "url": "https://lookerstudio.google.com/reporting/06ff7e20-ce33-4917-b021-216742d32bbd"
+            }
+        ],
+        "type": "TEXT"
+    }
+}
+
+
+
+
+
+
+

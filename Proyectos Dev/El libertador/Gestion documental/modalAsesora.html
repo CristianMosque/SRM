@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Renovaciones - Asesor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #253150;
+            --primary-gradient: linear-gradient(135deg, #253150 0%, #152440 100%);
+            --success-color: #0fdb7c;
+            --success-gradient: linear-gradient(135deg, #0fdb7c 0%, #38ef7d 100%);
+            --danger-color: #bd0f14;
+            --danger-gradient: linear-gradient(135deg, #bd0f14 0%, #e11f27 100%);
+            --warning-color: #ffa300;
+            --warning-gradient: linear-gradient(135deg, #ffa300 0%, #e11f27 100%);
+            --secondary-gradient: linear-gradient(135deg, #a1161b 0%, #bd0f14 100%);
+            --dark-color: #2d3436;
+            --text-secondary: #636e72;
+            --surface: #f8f9fa;
+            --border-radius: 12px;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        .modal-dialog {
+            max-width: 95%;
+            margin: 1rem auto;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .info-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .client-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-stats {
+            background: white;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .card-stats:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .step-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .poliza-selector {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            height: 100%;
+        }
+
+        .poliza-selector:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-4px);
+        }
+
+        .poliza-selector.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .poliza-selector.selected .text-muted {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .poliza-badge {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: var(--success-gradient);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .sarlaft-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .sarlaft-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .sarlaft-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .sarlaft-status-badge.vigente {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .sarlaft-status-badge.vencido {
+            background: var(--danger-gradient);
+            color: white;
+        }
+
+        .sarlaft-status-badge.por-vencer {
+            background: var(--warning-gradient);
+            color: white;
+        }
+
+        .sarlaft-status-badge.pendiente {
+            background: #6c757d;
+            color: white;
+        }
+
+        .action-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 49, 80, 0.3);
+        }
+
+        .btn-success-custom {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .btn-success-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 219, 124, 0.3);
+        }
+
+        .btn-warning-custom {
+            background: var(--warning-gradient);
+            color: white;
+        }
+
+        .btn-warning-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 163, 0, 0.3);
+        }
+
+        .table-cotizacion {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .table-cotizacion thead {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .table-cotizacion tfoot {
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 700;
+        }
+
+        .data-item {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #e9ecef;
+            transition: all 0.2s ease;
+        }
+
+        .data-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(37, 49, 80, 0.1);
+        }
+
+        .data-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .data-value {
+            font-size: 1rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 49, 80, 0.25);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        .scroll-area {
+            max-height: 120vh;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Modal Principal -->
+    <div class="modal fade" id="modalGestionRenovaciones" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+        data-bs-keyboard="false">
+        <div class="modal-dialog modal-fullscreen-lg-down">
+            <div class="modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1">
+                        <div
+                            style="width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-sync-alt fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0">Gestión de Renovación de Póliza</h5>
+                            <small class="opacity-75">Sistema de Gestión para Asesores</small>
+                        </div>
+                        <span id="db_ESTADO_CLIENTE" class="badge bg-warning ms-auto">Pendiente</span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body p-4" style="background: #f9fafb;">
+                    <div class="container-fluid">
+                        <div class="row">
+
+                            <!-- Columna Izquierda: Información del Cliente -->
+                            <div class="col-lg-8">
+                                <div class="scroll-area">
+
+                                    <!-- Información del Cliente -->
+                                    <div class="info-section">
+                                        <div class="row g-3">
+                                            <div class="col-md-6 d-flex align-items-center">
+                                                <div class="client-avatar me-3">
+                                                    <span id="db_INICIALES">MR</span>
+                                                </div>
+                                                <div>
+                                                    <h4 class="mb-0 fw-bold" id="db_ASEGURADO">María Rodríguez</h4>
+                                                    <p class="mb-0 text-muted">
+                                                        <strong id="db_TIPO_DOCUMENTO">CC</strong>: <span
+                                                            id="db_DOCUMENTO">51947853</span>
+                                                    </p>
+                                                    <p class="mb-0 text-muted small">
+                                                        <i class="fas fa-envelope me-1"></i><span
+                                                            id="db_CORREO_ALTERNO">ligiagomez810@hotmail.com</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="d-grid gap-2" style="font-size: 0.9rem;">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span class="text-muted"><i
+                                                                class="fas fa-mobile-alt me-2"></i>Celular:</span>
+                                                        <strong id="db_CELULAR">312 345 678</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span class="text-muted"><i
+                                                                class="fas fa-phone me-2"></i>Teléfono:</span>
+                                                        <strong id="db_TELEFONO1">+34 612 345 678</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span class="text-muted"><i
+                                                                class="fas fa-map-marker-alt me-2"></i>Dirección:</span>
+                                                        <strong id="db_DIRECCION_RIESGO" class="text-end">CL 22 SUR 16
+                                                            68</strong>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Stats Cards -->
+                                        <div class="row mt-3 g-2">
+                                            <div class="col-md-3">
+                                                <div class="card card-stats border-0 shadow-sm p-3 text-center h-100">
+                                                    <span class="text-primary fs-3 fw-bold" id="db_DIAS">3</span>
+                                                    <small class="text-muted text-uppercase fw-bold">Días
+                                                        Restantes</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card card-stats border-0 shadow-sm p-3 text-center h-100">
+                                                    <span class="text-success fs-3 fw-bold"
+                                                        id="db_VALOR_ASEG_PRINCIPAL">$12.5M</span>
+                                                    <small class="text-muted text-uppercase fw-bold">Valor
+                                                        Asegurado</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card card-stats border-0 shadow-sm p-3 text-center h-100">
+                                                    <span class="text-info fs-3 fw-bold" id="db_SEGMENTO">Premium</span>
+                                                    <small class="text-muted text-uppercase fw-bold">Segmento</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card card-stats border-0 shadow-sm p-3 text-center h-100">
+                                                    <span class="text-warning fs-3 fw-bold"
+                                                        id="db_NUM_RENOVACION">2</span>
+                                                    <small
+                                                        class="text-muted text-uppercase fw-bold">Renovaciones</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Información de la Póliza -->
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <div class="card border shadow-sm h-100">
+                                                <div class="card-body p-3">
+                                                    <h6 class="card-title mb-3 fw-bold text-primary">
+                                                        <i class="fas fa-file-contract me-2"></i>Detalles de la Póliza
+                                                    </h6>
+                                                    <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Póliza No.</small>
+                                                            <strong id="db_POLIZA">5010002347801</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Aseguradora</small>
+                                                            <strong id="db_POLIZA_RENOVACION">Birviescas</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Solicitud No.</small>
+                                                            <strong id="db_SOLICITUD">7612676</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Vigencia</small>
+                                                            <strong id="db_VIGENCIA">1/9/2024</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1">
+                                                            <small class="text-muted">Vencimiento</small>
+                                                            <strong id="db_VENCIMIENTO">1/9/2025</strong>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border shadow-sm h-100">
+                                                <div class="card-body p-3">
+                                                    <h6 class="card-title mb-3 fw-bold text-success">
+                                                        <i class="fas fa-dollar-sign me-2"></i>Valores y Primas
+                                                    </h6>
+                                                    <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Canon Actual</small>
+                                                            <strong id="db_CANON_ACTUAL">$8,359,322</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Administración</small>
+                                                            <strong id="db_ADMON">$2,000,000</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Servicios</small>
+                                                            <strong id="db_VALOR_ASEG_SEP">$500,000</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1 border-bottom">
+                                                            <small class="text-muted">Daños y Faltantes</small>
+                                                            <strong id="db_VALOR_ASEG_DYF">N/A</strong>
+                                                        </li>
+                                                        <li class="d-flex justify-content-between py-1">
+                                                            <small class="text-muted">Destino</small>
+                                                            <strong id="db_DESTINO_INMUEBLE">Residencial</strong>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- PASO 1: Verificación SARLAFT -->
+                                    <div class="step-section" id="step-sarlaft">
+                                        <div class="step-header">
+                                            <div class="step-icon" style="background: var(--warning-gradient);">
+                                                <i class="fas fa-shield-alt"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0 fw-bold">Paso 1: Verificación SARLAFT</h5>
+                                                <small class="text-muted">Verificar estado del cliente y enviar
+                                                    actualización si es necesario</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="sarlaft-card">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h6 class="fw-bold mb-2">
+                                                        <i class="fas fa-user-shield me-2"
+                                                            style="color: var(--primary-color);"></i>
+                                                        Estado SARLAFT del Cliente
+                                                    </h6>
+                                                    <p class="text-muted small mb-0">Verificación de cumplimiento
+                                                        normativo</p>
+                                                </div>
+                                                <span class="sarlaft-status-badge pendiente" id="sarlaftStatusBadge">
+                                                    <i class="fas fa-clock"></i> Pendiente Verificación
+                                                </span>
+                                            </div>
+
+                                            <!-- Estado Pendiente -->
+                                            <div id="sarlaftPendiente">
+                                                <div class="alert alert-info mb-3">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    <strong>Acción requerida:</strong> Verifique el estado SARLAFT del
+                                                    cliente antes de proceder.
+                                                </div>
+                                                <button type="button" class="btn btn-primary-custom action-button w-100"
+                                                    onclick="verificarSarlaft()">
+                                                    <i class="fas fa-sync-alt me-2"></i>Verificar Estado SARLAFT
+                                                </button>
+                                            </div>
+
+                                            <!-- Verificando -->
+                                            <div id="sarlaftVerificando" class="hidden">
+                                                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded">
+                                                    <div class="spinner"></div>
+                                                    <div>
+                                                        <strong>Consultando información...</strong>
+                                                        <p class="mb-0 small text-muted">Verificando estado en listas
+                                                            restrictivas</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Resultado -->
+                                            <div id="sarlaftResultado" class="hidden">
+                                                <div class="row g-2 mb-3">
+                                                    <div class="col-md-6">
+                                                        <div class="data-item">
+                                                            <div class="data-label">Estado Actual</div>
+                                                            <div class="data-value" id="db_SARLAFT">ACTUALIZADO</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="data-item">
+                                                            <div class="data-label">Última Actualización</div>
+                                                            <div class="data-value" id="db_FECHA_ULTIMO_SARLAFT">
+                                                                2024/08/12</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="data-item">
+                                                            <div class="data-label">Fecha Vencimiento</div>
+                                                            <div class="data-value" id="sarlaftFechaVencimiento">-</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="data-item">
+                                                            <div class="data-label">Días Restantes</div>
+                                                            <div class="data-value" id="sarlaftDiasRestantes">-</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Acciones según estado -->
+                                                <div id="sarlaftVencido" class="hidden">
+                                                    <div class="alert alert-danger mb-3">
+                                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                                        <strong>SARLAFT Vencido:</strong> Debe enviarse actualización al
+                                                        cliente antes de continuar.
+                                                    </div>
+                                                    <button type="button"
+                                                        class="btn btn-warning-custom action-button w-100"
+                                                        onclick="enviarActualizacionSarlaft()">
+                                                        <i class="fas fa-paper-plane me-2"></i>Enviar Link de
+                                                        Actualización al Cliente
+                                                    </button>
+                                                </div>
+
+                                                <div id="sarlaftPorVencer" class="hidden">
+                                                    <div class="alert alert-warning mb-3">
+                                                        <i class="fas fa-clock me-2"></i>
+                                                        <strong>Próximo a Vencer:</strong> Se recomienda enviar
+                                                        actualización al cliente.
+                                                    </div>
+                                                    <div class="d-grid gap-2">
+                                                        <button type="button"
+                                                            class="btn btn-warning-custom action-button"
+                                                            onclick="enviarActualizacionSarlaft()">
+                                                            <i class="fas fa-paper-plane me-2"></i>Enviar Link de
+                                                            Actualización
+                                                        </button>
+                                                        <button type="button"
+                                                            class="btn btn-outline-secondary action-button"
+                                                            onclick="continuarSinActualizarSarlaft()">
+                                                            Continuar Sin Actualizar
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div id="sarlaftVigente" class="hidden">
+                                                    <div class="alert alert-success mb-0">
+                                                        <i class="fas fa-check-circle me-2"></i>
+                                                        <strong>SARLAFT Vigente:</strong> El cliente está al día con sus
+                                                        obligaciones.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- PASO 2: Selección de Póliza -->
+                                    <div class="step-section hidden" id="step-poliza">
+                                        <div class="step-header">
+                                            <div class="step-icon" style="background: var(--primary-gradient);">
+                                                <i class="fas fa-file-contract"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0 fw-bold">Paso 2: Tipo de Renovación</h5>
+                                                <small class="text-muted">Consulte con el cliente qué tipo de póliza
+                                                    desea</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="poliza-selector"
+                                                    onclick="seleccionarPoliza('anterior', this)">
+                                                    <div class="poliza-badge">Recomendado</div>
+                                                    <div class="text-center mb-3">
+                                                        <i class="fas fa-history"
+                                                            style="font-size: 2.5rem; color: var(--primary-color);"></i>
+                                                    </div>
+                                                    <h5 class="fw-bold text-center mb-3">Renovar Póliza Anterior</h5>
+                                                    <p class="text-muted text-center mb-0">Mantener los mismos valores y
+                                                        condiciones de la póliza actual</p>
+                                                    <div class="mt-3 pt-3 border-top">
+                                                        <small class="text-muted">✓ Proceso más rápido</small><br>
+                                                        <small class="text-muted">✓ Mismos valores
+                                                            asegurados</small><br>
+                                                        <small class="text-muted">✓ Sin ajustes necesarios</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="poliza-selector" onclick="seleccionarPoliza('nueva', this)">
+                                                    <div class="text-center mb-3">
+                                                        <i class="fas fa-edit"
+                                                            style="font-size: 2.5rem; color: var(--primary-color);"></i>
+                                                    </div>
+                                                    <h5 class="fw-bold text-center mb-3">Nueva Póliza con Ajustes</h5>
+                                                    <p class="text-muted text-center mb-0">Modificar valores de canon,
+                                                        administración y otros conceptos</p>
+                                                    <div class="mt-3 pt-3 border-top">
+                                                        <small class="text-muted">✓ Actualizar valores</small><br>
+                                                        <small class="text-muted">✓ Cambiar vigencia</small><br>
+                                                        <small class="text-muted">✓ Ajustar coberturas</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Valores Actuales -->
+                                        <div class="mt-4" id="valoresActuales">
+                                            <h6 class="fw-bold mb-3 pb-2 border-bottom">
+                                                <i class="fas fa-info-circle me-2"></i>Valores Actuales de la Póliza
+                                            </h6>
+                                            <div class="row g-3">
+                                                <div class="col-md-3">
+                                                    <div class="data-item">
+                                                        <div class="data-label">Canon Mensual</div>
+                                                        <div class="data-value" id="valorCanonActual">$0</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="data-item">
+                                                        <div class="data-label">Administración</div>
+                                                        <div class="data-value" id="valorAdmonActual">$0</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="data-item">
+                                                        <div class="data-label">Servicios Públicos</div>
+                                                        <div class="data-value" id="valorServiciosActual">$0</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="data-item">
+                                                        <div class="data-label">Daños y Faltantes</div>
+                                                        <div class="data-value" id="valorDyFActual">N/A</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Formulario Nueva Póliza -->
+                                        <div id="formularioNuevaPoliza" class="mt-4 hidden">
+                                            <h6 class="fw-bold mb-3 pb-2 border-bottom">
+                                                <i class="fas fa-edit me-2"></i>Ingrese los Nuevos Valores
+                                            </h6>
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control" id="db_NUEVO_CANON"
+                                                            placeholder="Canon"
+                                                            oninput="formatNumberInput(this); calcularCotizacion();"
+                                                            required>
+                                                        <label>Nuevo Canon *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control"
+                                                            id="db_NUEVA_ADMINISTRACION" placeholder="Administración"
+                                                            oninput="formatNumberInput(this); calcularCotizacion();"
+                                                            required>
+                                                        <label>Nueva Administración *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control" id="nuevosServicios"
+                                                            placeholder="Servicios"
+                                                            oninput="formatNumberInput(this); calcularCotizacion();"
+                                                            required>
+                                                        <label>Servicios Públicos *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input type="text" class="form-control" id="nuevosDyF"
+                                                            placeholder="Daños"
+                                                            oninput="formatNumberInput(this); calcularCotizacion();">
+                                                        <label>Daños y Faltantes (Opcional)</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <select class="form-select" id="mesesVigencia"
+                                                            onchange="calcularCotizacion();" required>
+                                                            <option value="">Seleccione...</option>
+                                                            <option value="6">6 meses</option>
+                                                            <option value="7">7 meses</option>
+                                                            <option value="8">8 meses</option>
+                                                            <option value="9">9 meses</option>
+                                                            <option value="10">10 meses</option>
+                                                            <option value="11">11 meses</option>
+                                                            <option value="12">12 meses</option>
+                                                        </select>
+                                                        <label>Vigencia (meses) *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        <input type="date" class="form-control" id="fechaInicioVigencia"
+                                                            onchange="calcularCotizacion();" required>
+                                                        <label>Fecha Inicio Vigencia *</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Tabla de Cotización -->
+                                            <div class="mt-4">
+                                                <h6 class="fw-bold mb-3">
+                                                    <i class="fas fa-calculator me-2"></i>Cotización Estimada
+                                                </h6>
+                                                <div class="table-responsive">
+                                                    <table class="table table-cotizacion">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Concepto</th>
+                                                                <th>Valor Asegurado</th>
+                                                                <th>Meses</th>
+                                                                <th>Prima Neta</th>
+                                                                <th>IVA 19%</th>
+                                                                <th>Prima a Pagar</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Canon + Admon</td>
+                                                                <td id="cotCanonAdmon">$0</td>
+                                                                <td id="cotMeses">0</td>
+                                                                <td id="cotPrimaNeta1">$0</td>
+                                                                <td id="cotIva1">$0</td>
+                                                                <td id="cotTotal1" class="fw-bold">$0</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Servicios Públicos</td>
+                                                                <td id="cotServicios">$0</td>
+                                                                <td id="cotMeses2">0</td>
+                                                                <td>$100,000</td>
+                                                                <td>$19,000</td>
+                                                                <td id="cotTotal2" class="fw-bold">$119,000</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Daños y Faltantes</td>
+                                                                <td id="cotDyF">$0</td>
+                                                                <td id="cotMeses3">0</td>
+                                                                <td id="cotPrimaNeta3">$0</td>
+                                                                <td id="cotIva3">$0</td>
+                                                                <td id="cotTotal3" class="fw-bold">$0</td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="5" class="text-end">VALOR TOTAL ESTIMADO:
+                                                                </td>
+                                                                <td id="cotizacionTotalFinal" class="fs-5">$0</td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                                <div class="alert alert-warning mt-3">
+                                                    <small><i class="fas fa-exclamation-triangle me-2"></i>Los valores
+                                                        son una estimación sujeta a aprobación de la
+                                                        aseguradora.</small>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="text-center mt-4">
+                                            <button type="button" class="btn btn-success-custom action-button"
+                                                onclick="avanzarAPaso3()">
+                                                Continuar con la Validación <i class="fas fa-arrow-right ms-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- PASO 3: Validación OTP -->
+                                    <div class="step-section hidden" id="step-otp">
+                                        <div class="step-header">
+                                            <div class="step-icon" style="background: var(--success-gradient);">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0 fw-bold">Paso 3: Validación del Cliente</h5>
+                                                <small class="text-muted">Envíe código OTP para confirmar la
+                                                    renovación</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            <strong>Importante:</strong> Se enviará un código de verificación al cliente
+                                            para confirmar su decisión.
+                                        </div>
+
+                                        <!-- Resumen de la Renovación -->
+                                        <div class="card mb-4">
+                                            <div class="card-header"
+                                                style="background: var(--primary-gradient); color: white;">
+                                                <h6 class="mb-0 fw-bold">
+                                                    <i class="fas fa-clipboard-check me-2"></i>Resumen de la Renovación
+                                                </h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <p class="mb-2"><strong>Cliente:</strong> <span
+                                                                id="resumenCliente"></span></p>
+                                                        <p class="mb-2"><strong>Documento:</strong> <span
+                                                                id="resumenDocumento"></span></p>
+                                                        <p class="mb-2"><strong>Tipo Renovación:</strong> <span
+                                                                id="resumenTipoPoliza"></span></p>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <p class="mb-2"><strong>Canon:</strong> <span
+                                                                id="resumenCanon"></span></p>
+                                                        <p class="mb-2"><strong>Administración:</strong> <span
+                                                                id="resumenAdmon"></span></p>
+                                                        <p class="mb-2"><strong>Valor Estimado:</strong> <span
+                                                                id="resumenTotal" class="text-success fw-bold"></span>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Envío de OTP -->
+                                        <div id="envioOTP">
+                                            <div class="text-center mb-4">
+                                                <i class="fas fa-mobile-alt"
+                                                    style="font-size: 3rem; color: var(--primary-color);"></i>
+                                                <h5 class="mt-3 mb-2 fw-bold">Enviar Código de Verificación</h5>
+                                                <p class="text-muted">El cliente recibirá un código por SMS/Email</p>
+                                            </div>
+                                            <div class="d-flex justify-content-center gap-3">
+                                                <button type="button" class="btn btn-primary-custom action-button"
+                                                    onclick="enviarOTP('sms')">
+                                                    <i class="fas fa-sms me-2"></i>Enviar por SMS
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary action-button"
+                                                    onclick="enviarOTP('email')">
+                                                    <i class="fas fa-envelope me-2"></i>Enviar por Email
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Validación OTP -->
+                                        <div id="validacionOTP" class="hidden">
+                                            <div class="text-center mb-4">
+                                                <i class="fas fa-lock"
+                                                    style="font-size: 3rem; color: var(--success-color);"></i>
+                                                <h5 class="mt-3 mb-2 fw-bold">Código Enviado</h5>
+                                                <p class="text-muted">Solicite al cliente el código de 6 dígitos
+                                                    recibido</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-center mb-4">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp1"
+                                                    oninput="moveToNext(this, 'otp2')">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp2"
+                                                    oninput="moveToNext(this, 'otp3')">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp3"
+                                                    oninput="moveToNext(this, 'otp4')">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp4"
+                                                    oninput="moveToNext(this, 'otp5')">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp5"
+                                                    oninput="moveToNext(this, 'otp6')">
+                                                <input type="text" class="otp-input" maxlength="1" id="otp6"
+                                                    oninput="validarOTP()">
+                                            </div>
+
+                                            <div class="text-center">
+                                                <button type="button" class="btn btn-success-custom action-button"
+                                                    onclick="validarOTP()">
+                                                    <i class="fas fa-check me-2"></i>Validar Código
+                                                </button>
+                                                <button type="button"
+                                                    class="btn btn-outline-secondary action-button mt-2"
+                                                    onclick="reenviarOTP()">
+                                                    <i class="fas fa-redo me-2"></i>Reenviar Código
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Confirmación exitosa -->
+                                        <div id="confirmacionExitosa" class="hidden">
+                                            <div class="text-center">
+                                                <i class="fas fa-check-circle"
+                                                    style="font-size: 4rem; color: var(--success-color);"></i>
+                                                <h4 class="mt-3 mb-2 fw-bold text-success">¡Validación Exitosa!</h4>
+                                                <p class="text-muted mb-4">El cliente ha confirmado la renovación</p>
+                                                <div class="alert alert-success">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    El lead ha sido marcado como <strong>"Pendiente Acción
+                                                        Cliente"</strong>.
+                                                    El cliente debe ingresar al portal para completar la renovación.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Observaciones del Asesor -->
+                                    <div class="step-section">
+                                        <div class="step-header">
+                                            <div class="step-icon" style="background: #6c757d;">
+                                                <i class="fas fa-sticky-note"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="mb-0 fw-bold">Observaciones y Notas</h5>
+                                                <small class="text-muted">Registre detalles importantes de la
+                                                    gestión</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="db_CONVERSACION_RENOVACION" class="form-label fw-bold">
+                                                <i class="fas fa-comment-dots me-2"></i>Notas de la Conversación
+                                            </label>
+                                            <textarea class="form-control" id="db_CONVERSACION_RENOVACION" rows="4"
+                                                placeholder="Describa la conversación con el cliente, acuerdos alcanzados, observaciones importantes..."></textarea>
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="db_FECHA_SEGUIMIENTO" class="form-label fw-bold">Fecha
+                                                    Próximo Seguimiento</label>
+                                                <input type="date" class="form-control" id="db_FECHA_SEGUIMIENTO">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-bold">Estado del Contacto</label>
+                                                <select class="form-select" id="db_CONTACTO">
+                                                    <option value="SI">Contacto Exitoso</option>
+                                                    <option value="NO">No se logró contactar</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Historial de Observaciones -->
+                                        <div class="mt-4">
+                                            <h6 class="fw-bold mb-3">
+                                                <i class="fas fa-history me-2"></i>Historial de Notas
+                                            </h6>
+                                            <div class="timeline" id="tablaHistorialObservaciones">
+                                                <div class="timeline-item">
+                                                    <div class="timeline-icon"
+                                                        style="background: var(--primary-gradient);">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                    <div class="timeline-content">
+                                                        <small class="text-muted">25/08/2025 10:30 AM</small>
+                                                        <p class="mb-0">Cliente satisfecho, mencionó interés en mejorar
+                                                            coberturas.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="timeline-item">
+                                                    <div class="timeline-icon"
+                                                        style="background: var(--success-gradient);">
+                                                        <i class="fas fa-phone"></i>
+                                                    </div>
+                                                    <div class="timeline-content">
+                                                        <small class="text-muted">24/08/2025 04:00 PM</small>
+                                                        <p class="mb-0">Envío de cotización con nuevo canon. Pide
+                                                            seguimiento el lunes.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Columna Derecha: Panel de Acciones -->
+                            <div class="col-lg-4">
+                                <div class="bg-white rounded p-4" style="position: sticky; top: 20px;">
+                                    <h5 class="fw-bold mb-4">
+                                        <i class="fas fa-tasks me-2"></i>Panel de Gestión
+                                    </h5>
+
+                                    <!-- Estado Actual -->
+                                    <div class="card mb-3" style="border-left: 4px solid var(--primary-color);">
+                                        <div class="card-body">
+                                            <h6 class="fw-bold mb-2">Estado Actual</h6>
+                                            <span class="badge bg-warning" id="estadoActualBadge">Pendiente
+                                                Gestión</span>
+                                            <p class="mb-0 small text-muted mt-2" id="estadoDescripcion">
+                                                Inicie la gestión verificando el SARLAFT del cliente
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Checklist de Progreso -->
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6 class="fw-bold mb-3">Progreso de Gestión</h6>
+                                            <div class="mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="check-sarlaft"
+                                                        disabled>
+                                                    <label class="form-check-label" for="check-sarlaft">
+                                                        Verificación SARLAFT
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="check-poliza"
+                                                        disabled>
+                                                    <label class="form-check-label" for="check-poliza">
+                                                        Selección de Póliza
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="check-otp"
+                                                        disabled>
+                                                    <label class="form-check-label" for="check-otp">
+                                                        Validación OTP
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Autogestión del Cliente -->
+                                    <div class="card mb-3 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h6 class="fw-bold mb-3"> <i
+                                                    class="fas fa-user-cog me-2 text-primary"></i>Autogestión del
+                                                Cliente </h6>
+                                            <p class="text-muted small mb-3"> Envía el enlace para que el cliente
+                                                realice su autogestión y continúe el proceso de renovación por su
+                                                cuenta. </p>
+                                            <div class="d-grid gap-2"> <button class="btn btn-sm btn-outline-primary"
+                                                    onclick="enviarOTP()"> <i class="fas fa-key me-2"></i>Validar con
+                                                    Código OTP </button> <button class="btn btn-sm btn-outline-success"
+                                                    onclick="enviarWhatsApp()"> <i
+                                                        class="fab fa-whatsapp me-2"></i>Enviar Link por WhatsApp
+                                                </button> <button class="btn btn-sm btn-outline-info"
+                                                    onclick="enviarEmail()"> <i class="fas fa-envelope me-2"></i>Enviar
+                                                    Link por Correo </button> </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones Principales -->
+                                    <div class="d-grid gap-2">
+                                        <input type="hidden" id="db_VALIDACION_RENOVACION" value="">
+                                        <input type="hidden" id="db_VALIDACION_CONTACTO_FINAL" value="">
+                                        <input type="hidden" id="db_VALIDACION_MOTIVOS_NO_RENOVACION" value="">
+                                        <input type="hidden" id="db_MOTIVO_NO_RENOVACION" value="">
+
+                                        <button class="btn btn-success-custom action-button" onclick="guardarGestion()"
+                                            id="btnGuardarGestion">
+                                            <i class="fas fa-save me-2"></i>Guardar Gestión
+                                        </button>
+                                        <button class="btn btn-outline-danger action-button" onclick="marcarNoRenova()">
+                                            <i class="fas fa-times-circle me-2"></i>Cliente No Renueva
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer border-0 bg-white">
+                    <div class="d-flex justify-content-between w-100">
+                        <div>
+                            <button type="button" id="BtnLeadAnteriorRenovaciones"
+                                class="btn btn-secondary me-2 fw-bold">
+                                <i class="fas fa-arrow-left"></i> Lead Anterior
+                            </button>
+                            <button type="button" id="BtnLeadSiguienteRenovaciones" class="btn btn-primary fw-bold">
+                                Lead Siguiente <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-outline-danger fw-bold" data-bs-dismiss="modal">
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Variables globales
+        let tipoPolizaSeleccionada = null;
+        let sarlaftVerificado = false;
+        let estadoSarlaft = null;
+        let otpEnviado = false;
+        let codigoOTPGenerado = null;
+        let datosRenovacion = {};
+
+        // Inicialización
+        $(document).ready(function () {
+            $('#modalGestionRenovaciones').on('shown.bs.modal', function () {
+                cargarDatosCliente();
+            });
+
+            $('#modalGestionRenovaciones').on('hidden.bs.modal', function () {
+                limpiarFormulario();
+            });
+        });
+
+        // Cargar datos del cliente
+        function cargarDatosCliente() {
+            // Cargar valores actuales de la póliza
+            const canonActual = parsearMoneda($('#db_CANON_ACTUAL').text());
+            const admonActual = parsearMoneda($('#db_ADMON').text());
+            const serviciosActual = parsearMoneda($('#db_VALOR_ASEG_SEP').text());
+            const dyfActual = $('#db_VALOR_ASEG_DYF').text();
+
+            $('#valorCanonActual').text(formatearMoneda(canonActual));
+            $('#valorAdmonActual').text(formatearMoneda(admonActual));
+            $('#valorServiciosActual').text(formatearMoneda(serviciosActual));
+            $('#valorDyFActual').text(dyfActual !== 'N/A' ? formatearMoneda(parsearMoneda(dyfActual)) : 'N/A');
+        }
+
+        // PASO 1: VERIFICACIÓN SARLAFT
+        function verificarSarlaft() {
+            $('#sarlaftPendiente').addClass('hidden');
+            $('#sarlaftVerificando').removeClass('hidden');
+
+            // Simular consulta (reemplazar con google.script.run en producción)
+            setTimeout(() => {
+                const respuestaSarlaft = {
+                    estado: 'VIGENTE', // VIGENTE, VENCIDO, POR_VENCER
+                    fechaActualizacion: $('#db_FECHA_ULTIMO_SARLAFT').text() || '2024/08/12',
+                    fechaVencimiento: '2025/08/12',
+                    diasRestantes: 90
+                };
+
+                mostrarResultadoSarlaft(respuestaSarlaft);
+            }, 2000);
+
+            // En producción:
+            // google.script.run.withSuccessHandler(mostrarResultadoSarlaft).verificarSarlaftCliente(clienteId);
+        }
+
+        function mostrarResultadoSarlaft(datos) {
+            $('#sarlaftVerificando').addClass('hidden');
+            $('#sarlaftResultado').removeClass('hidden');
+
+            // Actualizar información
+            $('#sarlaftFechaVencimiento').text(datos.fechaVencimiento);
+            $('#sarlaftDiasRestantes').text(`${datos.diasRestantes} días`);
+
+            // Actualizar badge y mostrar sección correspondiente
+            const badge = $('#sarlaftStatusBadge');
+            $('#sarlaftVencido, #sarlaftPorVencer, #sarlaftVigente').addClass('hidden');
+
+            if (datos.estado === 'VENCIDO' || datos.diasRestantes <= 0) {
+                badge.removeClass().addClass('sarlaft-status-badge vencido');
+                badge.html('<i class="fas fa-times-circle"></i> Vencido');
+                $('#sarlaftVencido').removeClass('hidden');
+                sarlaftVerificado = false;
+                estadoSarlaft = 'VENCIDO';
+                actualizarEstadoGestion('SARLAFT vencido - Requiere actualización');
+            } else if (datos.diasRestantes <= 30) {
+                badge.removeClass().addClass('sarlaft-status-badge por-vencer');
+                badge.html('<i class="fas fa-exclamation-triangle"></i> Por Vencer');
+                $('#sarlaftPorVencer').removeClass('hidden');
+                sarlaftVerificado = true;
+                estadoSarlaft = 'POR_VENCER';
+                actualizarEstadoGestion('SARLAFT por vencer - Se recomienda actualizar');
+                $('#check-sarlaft').prop('checked', true);
+                $('#step-poliza').removeClass('hidden');
+            } else {
+                badge.removeClass().addClass('sarlaft-status-badge vigente');
+                badge.html('<i class="fas fa-check-circle"></i> Vigente');
+                $('#sarlaftVigente').removeClass('hidden');
+                sarlaftVerificado = true;
+                estadoSarlaft = 'VIGENTE';
+                actualizarEstadoGestion('SARLAFT vigente - Puede continuar');
+                $('#check-sarlaft').prop('checked', true);
+                $('#step-poliza').removeClass('hidden');
+            }
+        }
+
+        function enviarActualizacionSarlaft() {
+            Swal.fire({
+                title: 'Enviar Link de Actualización',
+                html: `
+                    <div class="text-start">
+                        <p class="mb-3">Se enviará un link al cliente para que actualice su información SARLAFT.</p>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            El cliente recibirá instrucciones para actualizar:
+                            <ul class="mb-0 mt-2">
+                                <li>Documento de identidad</li>
+                                <li>Certificado de ingresos</li>
+                                <li>Declaración de origen de fondos</li>
+                            </ul>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="metodoEnvio" id="envioSMS" value="sms" checked>
+                            <label class="form-check-label" for="envioSMS">
+                                Enviar por SMS al <strong>${$('#db_CELULAR').text()}</strong>
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="metodoEnvio" id="envioEmail" value="email">
+                            <label class="form-check-label" for="envioEmail">
+                                Enviar por Email a <strong>${$('#db_CORREO_ALTERNO').text()}</strong>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="metodoEnvio" id="envioAmbos" value="ambos">
+                            <label class="form-check-label" for="envioAmbos">
+                                Enviar por ambos medios
+                            </label>
+                        </div>
+                    </div>
+                `,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fas fa-paper-plane me-2"></i>Enviar Link',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#ffa300',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const metodo = $('input[name="metodoEnvio"]:checked').val();
+                    procesarEnvioLinkSarlaft(metodo);
+                }
+            });
+        }
+
+        function procesarEnvioLinkSarlaft(metodo) {
+            Swal.fire({
+                title: 'Enviando...',
+                html: 'Por favor espere',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Simular envío (reemplazar con google.script.run)
+            setTimeout(() => {
+                Swal.fire({
+                    title: '✓ Link Enviado',
+                    html: `El cliente ha recibido el link de actualización por <strong>${metodo === 'ambos' ? 'SMS y Email' : metodo.toUpperCase()}</strong>`,
+                    icon: 'success',
+                    confirmButtonText: 'Entendido'
+                }).then(() => {
+                    // Marcar en observaciones
+                    const textoActual = $('#db_CONVERSACION_RENOVACION').val();
+                    $('#db_CONVERSACION_RENOVACION').val(
+                        textoActual + `\n[${new Date().toLocaleString()}] Link de actualización SARLAFT enviado por ${metodo}.`
+                    );
+                });
+            }, 2000);
+
+            // En producción:
+            // google.script.run.withSuccessHandler(...).enviarLinkActualizacionSarlaft(clienteId, metodo);
+        }
+
+        function continuarSinActualizarSarlaft() {
+            Swal.fire({
+                title: '¿Continuar sin actualizar?',
+                text: 'El SARLAFT está próximo a vencer. Se recomienda actualizarlo.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, Continuar',
+                cancelButtonText: 'Actualizar Ahora',
+                confirmButtonColor: '#ffa300',
+                cancelButtonColor: '#253150',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isDismissed) {
+                    enviarActualizacionSarlaft();
+                }
+            });
+        }
+
+        // PASO 2: SELECCIÓN DE PÓLIZA
+        function seleccionarPoliza(tipo, elemento) {
+            $('.poliza-selector').removeClass('selected');
+            $(elemento).addClass('selected');
+            tipoPolizaSeleccionada = tipo;
+
+            if (tipo === 'anterior') {
+                $('#formularioNuevaPoliza').addClass('hidden');
+                $('#check-poliza').prop('checked', true);
+                actualizarEstadoGestion('Póliza anterior seleccionada');
+            } else {
+                $('#formularioNuevaPoliza').removeClass('hidden');
+                actualizarEstadoGestion('Ingrese los nuevos valores de la póliza');
+            }
+        }
+
+        function calcularCotizacion() {
+            const canon = parsearMoneda($('#db_NUEVO_CANON').val()) || 0;
+            const admon = parsearMoneda($('#db_NUEVA_ADMINISTRACION').val()) || 0;
+            const servicios = parsearMoneda($('#nuevosServicios').val()) || 0;
+            const dyf = parsearMoneda($('#nuevosDyF').val()) || 0;
+            const meses = parseInt($('#mesesVigencia').val()) || 0;
+
+            if (meses === 0) return;
+
+            const totalCanonAdmon = (canon + admon) * meses;
+            const totalServicios = servicios * meses;
+            const totalDyF = dyf * meses;
+
+            const tasaCanon = 0.035;
+            const tasaDyF = 0.05;
+
+            const primaNeta1 = totalCanonAdmon * tasaCanon;
+            const primaNeta2 = 100000;
+            const primaNeta3 = totalDyF * tasaDyF;
+
+            const iva1 = primaNeta1 * 0.19;
+            const iva2 = 19000;
+            const iva3 = primaNeta3 * 0.19;
+
+            const primaTotal1 = primaNeta1 + iva1;
+            const primaTotal2 = servicios > 0 ? (primaNeta2 + iva2) : 0;
+            const primaTotal3 = dyf > 0 ? (primaNeta3 + iva3) : 0;
+
+            const totalFinal = primaTotal1 + primaTotal2 + primaTotal3;
+
+            $('#cotCanonAdmon').text(formatearMoneda(totalCanonAdmon));
+            $('#cotServicios').text(formatearMoneda(totalServicios));
+            $('#cotDyF').text(formatearMoneda(totalDyF));
+            $('#cotMeses, #cotMeses2, #cotMeses3').text(meses);
+            $('#cotPrimaNeta1').text(formatearMoneda(primaNeta1));
+            $('#cotIva1').text(formatearMoneda(iva1));
+            $('#cotIva3').text(dyf > 0 ? formatearMoneda(iva3) : '$0');
+            $('#cotTotal1').text(formatearMoneda(primaTotal1));
+            $('#cotTotal2').text(servicios > 0 ? formatearMoneda(primaTotal2) : '$0');
+            $('#cotTotal3').text(dyf > 0 ? formatearMoneda(primaTotal3) : '$0');
+            $('#cotPrimaNeta3').text(dyf > 0 ? formatearMoneda(primaNeta3) : '$0');
+            $('#cotizacionTotalFinal').text(formatearMoneda(totalFinal));
+
+            if (canon > 0 && admon > 0 && servicios > 0 && meses > 0 && $('#fechaInicioVigencia').val()) {
+                $('#check-poliza').prop('checked', true);
+            }
+        }
+
+        function avanzarAPaso3() {
+            if (!tipoPolizaSeleccionada) {
+                Swal.fire('Error', 'Debe seleccionar el tipo de póliza', 'warning');
+                return;
+            }
+
+            if (tipoPolizaSeleccionada === 'nueva') {
+                if (!$('#db_NUEVO_CANON').val() || !$('#db_NUEVA_ADMINISTRACION').val() ||
+                    !$('#nuevosServicios').val() || !$('#mesesVigencia').val() || !$('#fechaInicioVigencia').val()) {
+                    Swal.fire('Error', 'Complete todos los campos obligatorios', 'warning');
+                    return;
+                }
+            }
+
+            // Preparar resumen
+            $('#resumenCliente').text($('#db_ASEGURADO').text());
+            $('#resumenDocumento').text($('#db_TIPO_DOCUMENTO').text() + ' ' + $('#db_DOCUMENTO').text());
+            $('#resumenTipoPoliza').text(tipoPolizaSeleccionada === 'anterior' ? 'Renovar Póliza Anterior' : 'Nueva Póliza con Ajustes');
+
+            if (tipoPolizaSeleccionada === 'nueva') {
+                $('#resumenCanon').text($('#db_NUEVO_CANON').val());
+                $('#resumenAdmon').text($('#db_NUEVA_ADMINISTRACION').val());
+                $('#resumenTotal').text($('#cotizacionTotalFinal').text());
+            } else {
+                $('#resumenCanon').text($('#db_CANON_ACTUAL').text());
+                $('#resumenAdmon').text($('#db_ADMON').text());
+                $('#resumenTotal').text('Por confirmar');
+            }
+
+            $('#step-otp').removeClass('hidden');
+            actualizarEstadoGestion('Listo para enviar código OTP al cliente');
+
+            // Scroll al paso 3
+            $('html, body').animate({
+                scrollTop: $('#step-otp').offset().top - 100
+            }, 500);
+        }
+
+        // PASO 3: VALIDACIÓN OTP
+        function enviarOTP(metodo) {
+            Swal.fire({
+                title: 'Enviando código...',
+                html: 'Por favor espere',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Generar código OTP
+            codigoOTPGenerado = Math.floor(100000 + Math.random() * 900000).toString();
+            console.log('Código OTP generado:', codigoOTPGenerado); // Para pruebas
+
+            // Simular envío (reemplazar con google.script.run)
+            setTimeout(() => {
+                otpEnviado = true;
+                $('#envioOTP').addClass('hidden');
+                $('#validacionOTP').removeClass('hidden');
+
+                Swal.fire({
+                    title: '✓ Código Enviado',
+                    html: `El cliente ha recibido el código por <strong>${metodo.toUpperCase()}</strong><br><small class="text-muted">(Código: ${codigoOTPGenerado} - solo para pruebas)</small>`,
+                    icon: 'success',
+                    confirmButtonText: 'Entendido'
+                });
+
+                actualizarEstadoGestion('Código OTP enviado - Esperando validación');
+            }, 2000);
+
+            // En producción:
+            // google.script.run.withSuccessHandler(...).enviarCodigoOTP(clienteId, metodo);
+        }
+
+        function moveToNext(current, nextId) {
+            if (current.value.length === 1) {
+                $('#' + nextId).focus();
+            }
+        }
+
+        function validarOTP() {
+            const otp = $('#otp1').val() + $('#otp2').val() + $('#otp3').val() +
+                $('#otp4').val() + $('#otp5').val() + $('#otp6').val();
+
+            if (otp.length !== 6) {
+                Swal.fire('Error', 'Ingrese el código completo de 6 dígitos', 'warning');
+                return;
+            }
+
+            Swal.fire({
+                title: 'Validando...',
+                html: 'Por favor espere',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Validar código
+            setTimeout(() => {
+                if (otp === codigoOTPGenerado) {
+                    $('#validacionOTP').addClass('hidden');
+                    $('#confirmacionExitosa').removeClass('hidden');
+                    $('#check-otp').prop('checked', true);
+                    $('#db_VALIDACION_RENOVACION').val('OTP_VALIDADO');
+                    $('#db_VALIDACION_CONTACTO_FINAL').val('OK');
+
+                    Swal.fire({
+                        title: '✓ Validación Exitosa',
+                        text: 'El cliente ha confirmado la renovación',
+                        icon: 'success',
+                        confirmButtonText: 'Continuar'
+                    });
+
+                    actualizarEstadoGestion('OTP validado - Listo para guardar', 'success');
+                } else {
+                    Swal.fire({
+                        title: 'Código Incorrecto',
+                        text: 'El código ingresado no es válido',
+                        icon: 'error',
+                        confirmButtonText: 'Reintentar'
+                    });
+                    // Limpiar inputs
+                    $('#otp1, #otp2, #otp3, #otp4, #otp5, #otp6').val('');
+                    $('#otp1').focus();
+                }
+            }, 1500);
+        }
+
+        function reenviarOTP() {
+            Swal.fire({
+                title: '¿Reenviar código?',
+                text: 'Se enviará un nuevo código al cliente',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, Reenviar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Limpiar inputs
+                    $('#otp1, #otp2, #otp3, #otp4, #otp5, #otp6').val('');
+                    $('#otp1').focus();
+
+                    // Reenviar
+                    enviarOTP('sms');
+                }
+            });
+        }
+
+        // GUARDAR GESTIÓN
+        function guardarGestion() {
+            if (!sarlaftVerificado) {
+                Swal.fire('Error', 'Debe verificar el SARLAFT antes de guardar', 'warning');
+                return;
+            }
+
+            if (!tipoPolizaSeleccionada) {
+                Swal.fire('Error', 'Debe seleccionar el tipo de renovación', 'warning');
+                return;
+            }
+
+            if ($('#db_VALIDACION_RENOVACION').val() !== 'OTP_VALIDADO') {
+                Swal.fire('Error', 'Debe validar el código OTP del cliente', 'warning');
+                return;
+            }
+
+            // Recopilar datos
+            datosRenovacion = {
+                // Datos del cliente
+                asegurado: $('#db_ASEGURADO').text(),
+                documento: $('#db_DOCUMENTO').text(),
+                tipoDocumento: $('#db_TIPO_DOCUMENTO').text(),
+                celular: $('#db_CELULAR').text(),
+                email: $('#db_CORREO_ALTERNO').text(),
+
+                // Datos de la póliza
+                polizaActual: $('#db_POLIZA').text(),
+                tipoRenovacion: tipoPolizaSeleccionada,
+
+                // Valores nuevos (si aplica)
+                nuevoCanon: tipoPolizaSeleccionada === 'nueva' ? parsearMoneda($('#db_NUEVO_CANON').val()) : null,
+                nuevaAdmon: tipoPolizaSeleccionada === 'nueva' ? parsearMoneda($('#db_NUEVA_ADMINISTRACION').val()) : null,
+                nuevosServicios: tipoPolizaSeleccionada === 'nueva' ? parsearMoneda($('#nuevosServicios').val()) : null,
+                nuevosDyF: tipoPolizaSeleccionada === 'nueva' ? parsearMoneda($('#nuevosDyF').val()) : 0,
+                mesesVigencia: tipoPolizaSeleccionada === 'nueva' ? parseInt($('#mesesVigencia').val()) : null,
+                fechaInicioVigencia: tipoPolizaSeleccionada === 'nueva' ? $('#fechaInicioVigencia').val() : null,
+                valorTotalEstimado: tipoPolizaSeleccionada === 'nueva' ? parsearMoneda($('#cotizacionTotalFinal').text()) : null,
+
+                // SARLAFT
+                estadoSarlaft: estadoSarlaft,
+                sarlaftVerificado: sarlaftVerificado,
+
+                // Validaciones
+                validacionRenovacion: $('#db_VALIDACION_RENOVACION').val(),
+                validacionContacto: $('#db_VALIDACION_CONTACTO_FINAL').val(),
+                contacto: $('#db_CONTACTO').val(),
+
+                // Observaciones
+                conversacion: $('#db_CONVERSACION_RENOVACION').val(),
+                fechaSeguimiento: $('#db_FECHA_SEGUIMIENTO').val(),
+
+                // Estado
+                estadoCliente: 'PENDIENTE_ACCION_CLIENTE',
+                fechaGestion: new Date().toISOString()
+            };
+
+            Swal.fire({
+                title: 'Guardando Gestión...',
+                html: 'Por favor espere',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Simular guardado (reemplazar con google.script.run)
+            setTimeout(() => {
+                Swal.fire({
+                    title: '✓ Gestión Guardada',
+                    html: `
+                        <div class="text-center">
+                            <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                            <p class="mt-3">La gestión ha sido registrada exitosamente.</p>
+                            <div class="alert alert-info mt-3">
+                                <strong>Estado:</strong> Pendiente Acción Cliente<br>
+                                <small>El cliente debe ingresar al portal para completar la renovación</small>
+                            </div>
+                        </div>
+                    `,
+                    icon: 'success',
+                    confirmButtonText: 'Entendido'
+                }).then(() => {
+                    $('#modalGestionRenovaciones').modal('hide');
+                });
+            }, 2000);
+
+            // En producción:
+            // google.script.run.withSuccessHandler(...).guardarGestionRenovacion(datosRenovacion);
+        }
+
+        function marcarNoRenova() {
+            Swal.fire({
+                title: 'Cliente No Renueva',
+                html: `
+                    <div class="text-start">
+                        <p class="mb-3">Indique el motivo por el cual el cliente decidió no renovar:</p>
+                        <select class="form-select mb-3" id="motivoNoRenovacion">
+                            <option value="">Seleccione un motivo</option>
+                            <option value="precio">Precio</option>
+                            <option value="competencia">Competencia</option>
+                            <option value="servicio">Problemas de servicio</option>
+                            <option value="inmueble_desocupado">Inmueble desocupado</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <textarea class="form-control" id="detalleNoRenovacion" rows="3" 
+                            placeholder="Describa los detalles..."></textarea>
+                    </div>
+                `,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Guardar y Cerrar',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#bd0f14',
+                preConfirm: () => {
+                    const motivo = $('#motivoNoRenovacion').val();
+                    const detalle = $('#detalleNoRenovacion').val();
+
+                    if (!motivo) {
+                        Swal.showValidationMessage('Debe seleccionar un motivo');
+                        return false;
+                    }
+
+                    return { motivo, detalle };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#db_MOTIVO_NO_RENOVACION').val(result.value.motivo);
+                    $('#db_VALIDACION_MOTIVOS_NO_RENOVACION').val('REGISTRADO');
+                    $('#db_CONVERSACION_RENOVACION').val(
+                        $('#db_CONVERSACION_RENOVACION').val() +
+                        `\n[${new Date().toLocaleString()}] NO RENUEVA - Motivo: ${result.value.motivo}. ${result.value.detalle}`
+                    );
+
+                    // Guardar como no renovación
+                    Swal.fire('Registrado', 'El motivo de no renovación ha sido guardado', 'success')
+                        .then(() => $('#modalGestionRenovaciones').modal('hide'));
+                }
+            });
+        }
+
+        // ACCIONES RÁPIDAS
+        function llamarCliente() {
+            const telefono = $('#db_CELULAR').text();
+            Swal.fire({
+                title: 'Llamar al Cliente',
+                html: `<p>Número: <strong>${telefono}</strong></p>`,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Llamar',
+                cancelButtonText: 'Cerrar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.open(`tel:${telefono}`, '_self');
+                }
+            });
+        }
+
+        function enviarWhatsApp() {
+            const telefono = $('#db_CELULAR').text().replace(/\s/g, '');
+            const mensaje = `Hola ${$('#db_ASEGURADO').text()}, le contactamos desde Birviescas para gestionar la renovación de su póliza.`;
+            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        function enviarEmail() {
+            const email = $('#db_CORREO_ALTERNO').text();
+            const asunto = 'Renovación de Póliza - Birviescas';
+            const cuerpo = `Estimado/a ${$('#db_ASEGURADO').text()},\n\nNos comunicamos con usted para gestionar la renovación de su póliza.`;
+            window.open(`mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`, '_self');
+        }
+
+        // UTILIDADES
+        function actualizarEstadoGestion(mensaje, tipo = 'info') {
+            const badges = {
+                'info': 'bg-info',
+                'warning': 'bg-warning',
+                'success': 'bg-success',
+                'danger': 'bg-danger'
+            };
+
+            $('#estadoActualBadge').removeClass('bg-info bg-warning bg-success bg-danger')
+                .addClass(badges[tipo])
+                .text(tipo === 'success' ? 'Listo para Guardar' : 'En Gestión');
+            $('#estadoDescripcion').text(mensaje);
+        }
+
+        function formatearMoneda(valor) {
+            if (!valor) return "$0";
+            return "$" + Number(valor).toLocaleString('es-CO');
+        }
+
+        function parsearMoneda(textoMoneda) {
+            if (!textoMoneda) return 0;
+            return Number(textoMoneda.toString().replace(/[$,]/g, ''));
+        }
+
+        function formatNumberInput(input) {
+            let valor = input.value.replace(/[$,]/g, '');
+            if (!isNaN(valor) && valor !== '') {
+                input.value = formatearMoneda(valor);
+            }
+        }
+
+        function limpiarFormulario() {
+            tipoPolizaSeleccionada = null;
+            sarlaftVerificado = false;
+            estadoSarlaft = null;
+            otpEnviado = false;
+            codigoOTPGenerado = null;
+
+            // Resetear SARLAFT
+            $('#sarlaftPendiente').removeClass('hidden');
+            $('#sarlaftVerificando, #sarlaftResultado').addClass('hidden');
+            $('#sarlaftStatusBadge').removeClass().addClass('sarlaft-status-badge pendiente')
+                .html('<i class="fas fa-clock"></i> Pendiente Verificación');
+
+            // Resetear pasos
+            $('#step-poliza, #step-otp').addClass('hidden');
+            $('#formularioNuevaPoliza, #validacionOTP, #confirmacionExitosa').addClass('hidden');
+            $('#envioOTP').removeClass('hidden');
+
+            // Resetear checks
+            $('#check-sarlaft, #check-poliza, #check-otp').prop('checked', false);
+
+            // Limpiar formularios
+            $('.poliza-selector').removeClass('selected');
+            $('#db_NUEVO_CANON, #db_NUEVA_ADMINISTRACION, #nuevosServicios, #nuevosDyF, #fechaInicioVigencia').val('');
+            $('#mesesVigencia, #db_CONTACTO').val('');
+            $('#db_CONVERSACION_RENOVACION, #db_FECHA_SEGUIMIENTO').val('');
+            $('#otp1, #otp2, #otp3, #otp4, #otp5, #otp6').val('');
+            $('#db_VALIDACION_RENOVACION, #db_VALIDACION_CONTACTO_FINAL').val('');
+
+            actualizarEstadoGestion('Inicie la gestión verificando el SARLAFT');
+        }
+
+        // Botón de prueba para abrir el modal
+        $(document).ready(function () {
+            if ($('#btnAbrirModal').length === 0) {
+                $('body').append(`
+                    <div class="container mt-5">
+                        <div class="text-center">
+                            <h2 class="mb-4">Panel de Gestión de Renovaciones</h2>
+                            <button class="btn btn-lg" id="btnAbrirModal"
+                                style="background: var(--primary-gradient); color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; border: none;">
+                                <i class="fas fa-user-tie me-2"></i>Abrir Gestión de Renovación
+                            </button>
+                            <p class="mt-3 text-muted">Sistema de gestión para asesores</p>
+                        </div>
+                    </div>
+                `);
+
+                $('#btnAbrirModal').on('click', function () {
+                    $('#modalGestionRenovaciones').modal('show');
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

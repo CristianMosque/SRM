@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Citas y Daños</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts - Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Select2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- Incluye los archivos JS y CSS necesarios -->
+  <?!= include("jquery.min.js");?>
+  <?!= include("main.js");?>
+  <?!= include("style.css");?>
+  <?!= include("DataTable.css");?>
+  <?!= include("DataTable.js");?>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Fondo muy claro, blanco roto o gris muy pálido para ser minimalista */
+      background: #f4f6f9;
+      min-height: 100vh;
+    }
+
+    /* Estilos personalizados para las tabs */
+    .tab-active-btn {
+      /* Azul institucional fuerte para marcar la pestaña activa */
+      background-color: #003366 !important;
+      color: white !important;
+      border: none !important;
+      /* Sombra sutil pero marcada en tono del color principal */
+      box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3);
+    }
+
+    .tab-inactive-btn {
+      /* Blanco para inactiva */
+      background-color: #ffffff !important;
+      /* Gris oscuro profesional para el texto */
+      color: #495057 !important;
+      /* Borde muy sutil para separación */
+      border: 1px solid #dee2e6 !important;
+    }
+
+    .tab-active-btn:hover,
+    .tab-inactive-btn:hover {
+      transform: translateY(-2px);
+      transition: all 0.3s ease;
+    }
+
+    /* Cards mejoradas */
+    .dashboard-card {
+      /* Fondo blanco puro */
+      background-color: #ffffff;
+      border: none;
+      /* Sombra más sutil y marcada para un look limpio */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-radius: 16px;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Colores temáticos para citas y daños */
+    .citation-theme {
+      /* Azul cian/turquesa para acento, serio pero distintivo */
+      background: #17a2b8;
+      color: white;
+    }
+
+    .damage-theme {
+      /* Verde oscuro/bosque, asociado a "ok" o corrección, sobrio */
+      background: #28a745;
+      color: white;
+    }
+
+    .metric-card {
+      border-radius: 12px;
+      border: 1px solid #dee2e6;
+      /* Borde muy claro para definición */
+      box-shadow: none;
+      /* Elimino la sombra para un look más plano/minimalista */
+    }
+
+    .btn-primary {
+      /* Color principal: Azul marino institucional */
+      background: #003366;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(0, 51, 102, 0.2);
+    }
+
+    .btn-success {
+      /* Color de éxito/confirmación profesional */
+      background: #28a745;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+      /* Borde más claro y definido */
+      border: 1px solid #ced4da;
+      padding: 12px 16px;
+      transition: all 0.3s ease;
+      /* Fondo blanco para los campos */
+      background-color: #ffffff;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      /* Borde de foco en el azul institucional */
+      border-color: #003366;
+      box-shadow: 0 0 0 0.2rem rgba(0, 51, 102, 0.25);
+    }
+
+    .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-header {
+      /* Fondo del header con el color institucional */
+      background-color: #003366;
+      color: white;
+      border-radius: 16px 16px 0 0;
+      border: none;
+    }
+
+    .btn-close {
+      filter: brightness(0) invert(1);
+    }
+
+    /* Ocultar elementos */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Avatar mejorado */
+    .user-avatar {
+      /* Fondo con el color institucional */
+      background: #003366;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Vista de Login/Registro -->
+  <div id="loginView" class="container-fluid d-flex justify-content-center align-items-center min-vh-100 py-4">
+    <div class="card shadow-lg border-0" style="max-width: 500px; width: 100%; border-radius: 20px;">
+      <div class="card-body p-5">
+        <!-- Logo y título -->
+        <div class="text-center mb-4">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+            style="width: 80px; height: 80px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 50%; box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);">
+            <i class="fas fa-graduation-cap text-white" style="font-size: 2rem;"></i>
+          </div>
+          <h2 class="fw-bold mb-2" style="color: #1e293b;">Colegio OEA</h2>
+          <p class="text-muted mb-4">Gestión de Citaciones y Daños</p>
+        </div>
+
+        <!-- Tabs de Login/Registro -->
+        <div class="btn-group w-100 mb-4" role="group">
+          <button id="loginTab" type="button" class="btn tab-active-btn fw-semibold py-3">
+            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+          </button>
+          <button id="registerTab" type="button" class="btn tab-inactive-btn fw-semibold py-3">
+            <i class="fas fa-user-plus me-2"></i>Registrarse
+          </button>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form id="loginForm" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label fw-semibold">
+              <i class="fas fa-envelope text-muted me-2"></i>Correo Electrónico
+            </label>
+            <input type="email" id="loginEmail" name="email" class="form-control"
+                   placeholder="tu.correo@colegiooea.edu.co" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label fw-semibold">
+              <i class="fas fa-lock text-muted me-2"></i>Contraseña
+            </label>
+            <input type="password" id="loginPassword" name="password" class="form-control"
+                   placeholder="••••••••" required>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input id="rememberMe" name="rememberMe" type="checkbox" class="form-check-input">
+              <label for="rememberMe" class="form-check-label text-sm">Recordarme</label>
+            </div>
+            <a href="#" class="text-decoration-none" style="color: #6366f1;">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" id="iniciarseion" class="btn btn-primary w-100 py-3 fw-semibold">
+            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+          </button>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="registerForm" class="needs-validation" style="display:none;" novalidate>
+          <div class="mb-3">
+            <label for="registerName" class="form-label fw-semibold">
+              <i class="fas fa-user text-muted me-2"></i>Nombre Completo
+            </label>
+            <input type="text" id="registerName" name="name" class="form-control"
+                   placeholder="Tu Nombre Completo" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label fw-semibold">
+              <i class="fas fa-envelope text-muted me-2"></i>Correo Electrónico
+            </label>
+            <input type="email" id="registerEmail" name="email" class="form-control"
+                   placeholder="tu.correo@colegiooea.edu.co" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-users text-muted me-2"></i>Soy:
+            </label>
+            <div class="d-flex gap-3 flex-wrap">
+              <div class="form-check">
+                <input id="roleStudent" name="role" type="radio" value="estudiante"
+                       class="form-check-input" checked>
+                <label for="roleStudent" class="form-check-label">Estudiante</label>
+              </div>
+              <div class="form-check">
+                <input id="roleTeacher" name="role" type="radio" value="profesor"
+                       class="form-check-input">
+                <label for="roleTeacher" class="form-check-label">Profesor</label>
+              </div>
+              <div class="form-check">
+                <input id="roleFuncionario" name="role" type="radio" value="funcionario"
+                       class="form-check-input">
+                <label for="roleFuncionario" class="form-check-label">Funcionario</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección del curso para estudiantes -->
+          <div id="studentCourseSection" class="mb-3">
+            <label for="studentCourse" class="form-label fw-semibold">
+              <i class="fas fa-chalkboard text-muted me-2"></i>Curso al que pertenece
+            </label>
+            <select id="studentCourse" name="studentCourse" class="form-select" required>
+              <option value="">Selecciona un curso</option>
+              <option value="6-1">6-1</option>
+              <option value="6-2">6-2</option>
+              <option value="6-3">6-3</option>
+              <option value="7-1">7-1</option>
+              <option value="7-2">7-2</option>
+              <option value="7-3">7-3</option>
+              <option value="8-1">8-1</option>
+              <option value="8-2">8-2</option>
+              <option value="8-3">8-3</option>
+              <option value="9-1">9-1</option>
+              <option value="9-2">9-2</option>
+              <option value="9-3">9-3</option>
+              <option value="10-1">10-1</option>
+              <option value="10-2">10-2</option>
+              <option value="10-3">10-3</option>
+              <option value="10-4">10-4</option>
+              <option value="10-5">10-5</option>
+              <option value="11-1">11-1</option>
+              <option value="11-2">11-2</option>
+              <option value="11-3">11-3</option>
+              <option value="11-4">11-4</option>
+              <option value="11-5">11-5</option>
+            </select>
+          </div>
+
+          <!-- Sección de campos específicos para profesores -->
+          <div id="teacherSpecificFields" class="hidden mb-3">
+            <label for="teacherCourse" class="form-label fw-semibold">
+              <i class="fas fa-chalkboard-teacher text-muted me-2"></i>Curso(s) que imparte
+            </label>
+            <select id="teacherCourse" name="teacherCourse" class="form-select">
+              <option value="">Selecciona un curso</option>
+              <option value="6-1">6-1</option>
+              <option value="6-2">6-2</option>
+              <option value="6-3">6-3</option>
+              <option value="7-1">7-1</option>
+              <option value="7-2">7-2</option>
+              <option value="7-3">7-3</option>
+              <option value="8-1">8-1</option>
+              <option value="8-2">8-2</option>
+              <option value="8-3">8-3</option>
+              <option value="9-1">9-1</option>
+              <option value="9-2">9-2</option>
+              <option value="9-3">9-3</option>
+              <option value="10-1">10-1</option>
+              <option value="10-2">10-2</option>
+              <option value="10-3">10-3</option>
+              <option value="10-4">10-4</option>
+              <option value="10-5">10-5</option>
+              <option value="11-1">11-1</option>
+              <option value="11-2">11-2</option>
+              <option value="11-3">11-3</option>
+              <option value="11-4">11-4</option>
+              <option value="11-5">11-5</option>
+            </select>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="registerPassword" class="form-label fw-semibold">
+                <i class="fas fa-lock text-muted me-2"></i>Contraseña
+              </label>
+              <input type="password" id="registerPassword" name="password" class="form-control"
+                     placeholder="••••••••" required>
+            </div>
+            <div class="col-md-6">
+              <label for="confirmPassword" class="form-label fw-semibold">
+                <i class="fas fa-lock text-muted me-2"></i>Confirmar
+              </label>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+                     placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <div id="messageBox" class="alert d-none" role="alert"></div>
+
+          <button type="submit" id="regstiroid" class="btn btn-primary w-100 py-3 fw-semibold">
+            <i class="fas fa-user-plus me-2"></i>Registrarse
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vista Principal -->
+  <div id="mainView" class="hidden container-fluid py-4">
+    <div class="container-xxl">
+      <!-- Header -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card dashboard-card">
+            <div class="card-body py-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                  <div id="userInitials" class="user-avatar me-3">JD</div>
+                  <div>
+                    <h4 id="userName" class="mb-1 fw-bold text-dark">John Doe</h4>
+                    <p id="userRole" class="mb-0 text-muted fw-medium"></p>
+                    <p id="userCourse" class="mb-0 text-muted small hidden"></p>
+                  </div>
+                </div>
+                <button onclick="logout()" class="btn btn-outline-danger">
+                  <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista de Estudiante -->
+      <div id="studentView" class="hidden">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="fw-bold text-dark mb-0">
+              <i class="fas fa-user-graduate me-3" style="color: #6366f1;"></i>Dashboard de Estudiante
+            </h2>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div id="studentCitationsCard" class="card dashboard-card citation-theme h-100" style="cursor: pointer;">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-file-alt fs-1 me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1 fw-bold">Mis Citaciones</h5>
+                    <p class="card-text mb-0 opacity-75">Visualiza las citaciones asignadas</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div id="studentReportsCard" class="card dashboard-card damage-theme h-100" style="cursor: pointer;">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-tools fs-1 me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1 fw-bold">Mis Reportes de Daños</h5>
+                    <p class="card-text mb-0 opacity-75">Consulta el estado de tus reportes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12 text-end">
+            <button id="openmodalFormBtn" class="btn btn-success btn-lg">
+              <i class="fas fa-plus me-2"></i>Nuevo Reporte de Daño
+            </button>
+          </div>
+        </div>
+
+        <!-- Sección de Citaciones del Estudiante -->
+        <div id="studentCitationsSection" class="hidden">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fef3c7;">
+                <div class="card-body py-3">
+                  <p class="small text-amber-800 mb-1 fw-semibold">Pendientes</p>
+                  <h3 id="pendingCitationsMetric" class="mb-0 fw-bold text-amber-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #d1fae5;">
+                <div class="card-body py-3">
+                  <p class="small text-green-800 mb-1 fw-semibold">Atendidas</p>
+                  <h3 id="completedCitationsMetric" class="mb-0 fw-bold text-green-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fee2e2;">
+                <div class="card-body py-3">
+                  <p class="small text-red-800 mb-1 fw-semibold">Fallidas</p>
+                  <h3 id="failedCitationsMetric" class="mb-0 fw-bold text-red-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #f3f4f6;">
+                <div class="card-body py-3">
+                  <p class="small text-gray-800 mb-1 fw-semibold">Total</p>
+                  <h3 id="totalCitationsMetric" class="mb-0 fw-bold text-gray-800">0</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-semibold">
+                <i class="fas fa-list me-2"></i>Listado de Citaciones
+              </h5>
+              <button onclick="hideStudentTables()" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i>Volver
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="citationsDataTable" class="table table-hover"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección de Reportes del Estudiante -->
+        <div id="studentReportsSection" class="hidden">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fef3c7;">
+                <div class="card-body py-3">
+                  <p class="small text-amber-800 mb-1 fw-semibold">En Proceso</p>
+                  <h3 id="inProgressReportsMetric" class="mb-0 fw-bold text-amber-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #d1fae5;">
+                <div class="card-body py-3">
+                  <p class="small text-green-800 mb-1 fw-semibold">Atendidos</p>
+                  <h3 id="attendedReportsMetric" class="mb-0 fw-bold text-green-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fee2e2;">
+                <div class="card-body py-3">
+                  <p class="small text-red-800 mb-1 fw-semibold">Cancelados</p>
+                  <h3 id="cancelledReportsMetric" class="mb-0 fw-bold text-red-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #f3f4f6;">
+                <div class="card-body py-3">
+                  <p class="small text-gray-800 mb-1 fw-semibold">Total</p>
+                  <h3 id="totalReportsMetric" class="mb-0 fw-bold text-gray-800">0</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-semibold">
+                <i class="fas fa-list me-2"></i>Listado de Reportes de Daños
+              </h5>
+              <button onclick="hideStudentTables()" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i>Volver
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="reportsDataTable" class="table table-hover"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista de Profesor -->
+      <div id="teacherView" class="hidden">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="fw-bold text-dark mb-0">
+              <i class="fas fa-chalkboard-teacher me-3" style="color: #6366f1;"></i>Dashboard de Profesor
+            </h2>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div id="teacherCitationsCard" class="card dashboard-card citation-theme h-100" style="cursor: pointer;">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-user-friends fs-1 me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1 fw-bold">Gestión de Citaciones</h5>
+                    <p class="card-text mb-0 opacity-75">Crea, edita y gestiona citaciones</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card dashboard-card bg-light h-100">
+              <div class="card-body p-4 d-flex align-items-center">
+                <i class="fas fa-tools fs-1 me-3 text-muted"></i>
+                <div>
+                  <h5 class="card-title mb-1 text-muted">Reportes de Daños</h5>
+                  <p class="card-text mb-0 text-muted">No disponible para tu rol</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12 text-end">
+            <button id="openCitationFormBtn" class="btn btn-success btn-lg">
+              <i class="fas fa-plus me-2"></i>Nueva Citación
+            </button>
+          </div>
+        </div>
+
+        <!-- Sección de Citaciones del Profesor -->
+        <div id="teacherCitationsSection" class="hidden">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #d1fae5;">
+                <div class="card-body py-3">
+                  <p class="small text-green-800 mb-1 fw-semibold">Realizadas</p>
+                  <h3 id="totalTeacherCitationsMetric" class="mb-0 fw-bold text-green-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #dbeafe;">
+                <div class="card-body py-3">
+                  <p class="small text-blue-800 mb-1 fw-semibold">Por Confirmar</p>
+                  <h3 id="unconfirmedCitationsMetric" class="mb-0 fw-bold text-blue-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fef3c7;">
+                <div class="card-body py-3">
+                  <p class="small text-amber-800 mb-1 fw-semibold">Reprogramadas</p>
+                  <h3 id="rescheduledCitationsMetric" class="mb-0 fw-bold text-amber-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #e9d5ff;">
+                <div class="card-body py-3">
+                  <p class="small text-purple-800 mb-1 fw-semibold">Cumplimiento</p>
+                  <h3 id="complianceMetric" class="mb-0 fw-bold text-purple-800">0%</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-semibold">
+                <i class="fas fa-list me-2"></i>Citaciones Creadas por Mí
+              </h5>
+              <div>
+                <button onclick="hideStaffTables('teacher')" class="btn btn-outline-primary btn-sm me-2">
+                  <i class="fas fa-arrow-left me-1"></i>Volver
+                </button>
+                <button id="createCitationBtn" class="btn btn-success btn-sm hidden">
+                  <i class="fas fa-plus me-1"></i>Nueva Cita
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="teacherCitationsDataTable" class="table table-hover"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista de Funcionario -->
+      <div id="staffView" class="hidden">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="fw-bold text-dark mb-0">
+              <i class="fas fa-user-cog me-3" style="color: #6366f1;"></i>Dashboard de Funcionario
+            </h2>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="card dashboard-card bg-light h-100">
+              <div class="card-body p-4 d-flex align-items-center">
+                <i class="fas fa-file-alt fs-1 me-3 text-muted"></i>
+                <div>
+                  <h5 class="card-title mb-1 text-muted">Citaciones</h5>
+                  <p class="card-text mb-0 text-muted">No disponible para tu rol</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div id="staffReportsCard" class="card dashboard-card damage-theme h-100" style="cursor: pointer;">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-tasks fs-1 me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1 fw-bold">Gestión de Reportes de Daños</h5>
+                    <p class="card-text mb-0 opacity-75">Gestiona y actualiza reportes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sección de Reportes del Funcionario -->
+        <div id="staffReportsSection" class="hidden">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #fef3c7;">
+                <div class="card-body py-3">
+                  <p class="small text-amber-800 mb-1 fw-semibold">Pendientes</p>
+                  <h3 id="pendingStaffReportsMetric" class="mb-0 fw-bold text-amber-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #dbeafe;">
+                <div class="card-body py-3">
+                  <p class="small text-blue-800 mb-1 fw-semibold">En Proceso</p>
+                  <h3 id="inProgressStaffReportsMetric" class="mb-0 fw-bold text-blue-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #d1fae5;">
+                <div class="card-body py-3">
+                  <p class="small text-green-800 mb-1 fw-semibold">Resueltos</p>
+                  <h3 id="resolvedStaffReportsMetric" class="mb-0 fw-bold text-green-800">0</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card metric-card text-center" style="background: #f3f4f6;">
+                <div class="card-body py-3">
+                  <p class="small text-gray-800 mb-1 fw-semibold">Total</p>
+                  <h3 id="totalStaffReportsMetric" class="mb-0 fw-bold text-gray-800">0</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card dashboard-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-semibold">
+                <i class="fas fa-list me-2"></i>Listado de Reportes de Daños
+              </h5>
+              <button onclick="hideStaffTables('staff')" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i>Volver
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="staffReportsDataTable" class="table table-hover"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Principal -->
+  <div id="mainModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="modalTitle" class="modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalContent"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="closeModalButton" type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Citación -->
+  <div class="modal fade" id="citationFormModal" tabindex="-1" aria-labelledby="citationFormModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="citationFormModalLabel">
+            <i class="fas fa-file-alt me-2"></i>Crear Nueva Citación
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="citationForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="studentSearch" class="form-label fw-semibold">
+                <i class="fas fa-user-graduate text-muted me-2"></i>Estudiante
+              </label>
+              <input type="text" class="form-control" id="studentSearch" name="studentSearch"
+                     placeholder="Buscar por nombre o ID" required>
+              <div class="form-text">Busca y selecciona al estudiante para la citación.</div>
+            </div>
+
+            <div id="studentInfoFields" class="d-none alert alert-info">
+              <p class="mb-2"><strong>Nombre:</strong> <span id="studentNameDisplay"></span></p>
+              <p class="mb-2"><strong>Curso:</strong> <span id="studentCourseDisplay"></span></p>
+              <p class="mb-0"><strong>Padre:</strong> <span id="parentNameDisplay"></span></p>
+              <input type="hidden" id="studentIdInput" name="studentId">
+              <input type="hidden" id="parentIdInput" name="parentId">
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="citationDate" class="form-label fw-semibold">
+                  <i class="fas fa-calendar-alt text-muted me-2"></i>Fecha de la Agenda
+                </label>
+                <input type="date" class="form-control" id="citationDate" name="citationDate" required>
+              </div>
+              <div class="col-md-6">
+                <label for="citationTime" class="form-label fw-semibold">
+                  <i class="fas fa-clock text-muted me-2"></i>Hora de la Agenda
+                </label>
+                <input type="time" class="form-control" id="citationTime" name="citationTime" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="citationReason" class="form-label fw-semibold">
+                <i class="fas fa-comment-dots text-muted me-2"></i>Motivo
+              </label>
+              <input type="text" class="form-control" id="citationReason" name="citationReason"
+                     placeholder="Ej: Bajo rendimiento, conducta, etc." required>
+            </div>
+
+            <div class="mb-3">
+              <label for="citationNotes" class="form-label fw-semibold">
+                <i class="fas fa-pencil-alt text-muted me-2"></i>Notas Adicionales
+              </label>
+              <textarea class="form-control" id="citationNotes" name="citationNotes" rows="3"
+                        placeholder="Detalles o información relevante para la cita."></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="citationAttachments" class="form-label fw-semibold">
+                <i class="fas fa-paperclip text-muted me-2"></i>Adjuntos
+              </label>
+              <input type="file" class="form-control" id="citationAttachments" name="citationAttachments" multiple>
+              <div class="form-text">Adjunta documentos o imágenes. Se guardarán en Google Drive.</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="submit" form="citationForm" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Crear Citación
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Reporte de Daños -->
+  <div class="modal fade" id="reportFormModal" tabindex="-1" aria-labelledby="reportFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reportFormModalLabel">
+            <i class="fas fa-tools me-2"></i>Reportar un Daño
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="reportForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="damageType" class="form-label fw-semibold">
+                <i class="fas fa-hammer text-muted me-2"></i>Tipo de Daño
+              </label>
+              <input type="text" class="form-control" id="damageType" name="damageType"
+                     placeholder="Ej: Falla eléctrica, ventana rota, etc." required>
+            </div>
+
+            <div class="mb-3">
+              <label for="damageLocation" class="form-label fw-semibold">
+                <i class="fas fa-map-marker-alt text-muted me-2"></i>Ubicación
+              </label>
+              <select id="damageLocation" name="damageLocation" class="form-select" required>
+                <option value="" disabled selected>Selecciona una ubicación</option>
+                <option value="Salon-101">Salón 101</option>
+                <option value="Biblioteca">Biblioteca</option>
+                <option value="Canchas Deportivas">Canchas Deportivas</option>
+                <option value="Baño Hombres">Baño Hombres (1er piso)</option>
+                <option value="Baño Mujeres">Baño Mujeres (1er piso)</option>
+              </select>
+              <div class="form-text">Selecciona el lugar donde se encuentra el daño.</div>
+            </div>
+
+            <input type="hidden" id="damageLat" name="damageLat">
+            <input type="hidden" id="damageLon" name="damageLon">
+
+            <div class="mb-3">
+              <label for="damageDescription" class="form-label fw-semibold">
+                <i class="fas fa-align-left text-muted me-2"></i>Descripción Detallada
+              </label>
+              <textarea class="form-control" id="damageDescription" name="damageDescription" rows="4"
+                        placeholder="Describe el daño con el mayor detalle posible." required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="damagePhotos" class="form-label fw-semibold">
+                <i class="fas fa-camera text-muted me-2"></i>Fotos
+              </label>
+              <input type="file" class="form-control" id="damagePhotos" name="damagePhotos" accept="image/*" multiple>
+              <div class="form-text">Sube una o varias fotos del daño para que el equipo de mantenimiento pueda
+                evaluarlo mejor.</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="submit" form="reportForm" class="btn btn-primary">
+            <i class="fas fa-paper-plane me-2"></i>Enviar Reporte
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</body>
+
+</html>

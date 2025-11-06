@@ -1,0 +1,268 @@
+<div class="modal fade" id="modalRenovacionPoliza" tabindex="-1" aria-labelledby="modalRenovacionLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content" style="border-radius: 20px;">
+      
+      <!-- Header del Modal -->
+      <div class="modal-header" style="background: linear-gradient(135deg, #152440 0%, #253150 100%); color: white; border-radius: 20px 20px 0 0;">
+        <div class="d-flex align-items-center">
+          <i class="fas fa-sync-alt me-3" style="font-size: 28px;"></i>
+          <div>
+            <h4 class="modal-title mb-0" id="modalRenovacionLabel">Renovación de Póliza</h4>
+            <small id="numeroPolizaModal" class="text-white-50">Póliza: 5010002413501</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body del Modal -->
+      <div class="modal-body" style="background-color: #f8f9fa;">
+        
+        <!-- Información Actual de la Póliza -->
+        <div class="card shadow-sm mb-4" style="border-radius: 15px; border: 2px solid #152440;">
+          <div class="card-header" style="background-color: #152440; color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Información Actual de la Póliza</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <p class="mb-2"><strong>Asegurado:</strong> <span id="infoAsegurado"></span></p>
+                <p class="mb-2"><strong>Documento:</strong> <span id="infoDocumento"></span></p>
+                <p class="mb-2"><strong>Dirección:</strong> <span id="infoDireccion"></span></p>
+              </div>
+              <div class="col-md-6">
+                <p class="mb-2"><strong>Vigencia:</strong> <span id="infoVigencia"></span></p>
+                <p class="mb-2"><strong>Vencimiento:</strong> <span id="infoVencimiento"></span></p>
+                <p class="mb-2"><strong>Destino:</strong> <span id="infoDestino"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Valores Anteriores vs Nuevos -->
+        <div class="card shadow-sm mb-4" style="border-radius: 15px;">
+          <div class="card-header" style="background-color: #F3525A; color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="mb-0"><i class="fas fa-dollar-sign me-2"></i>Valores de Cobertura</h5>
+          </div>
+          <div class="card-body">
+            
+            <!-- Valores Anteriores (Solo lectura) -->
+            <h6 class="text-muted mb-3">📊 Valores Póliza Anterior</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-3">
+                <div class="card text-center" style="background-color: #f0f0f0; border: 1px solid #ddd;">
+                  <div class="card-body py-2">
+                    <small class="text-muted d-block">Canon Anterior</small>
+                    <h5 class="mb-0 text-dark" id="valorCanonAnterior">$0</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center" style="background-color: #f0f0f0; border: 1px solid #ddd;">
+                  <div class="card-body py-2">
+                    <small class="text-muted d-block">Administración</small>
+                    <h5 class="mb-0 text-dark" id="valorAdmonAnterior">$0</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center" style="background-color: #f0f0f0; border: 1px solid #ddd;">
+                  <div class="card-body py-2">
+                    <small class="text-muted d-block">Servicios Públicos</small>
+                    <h5 class="mb-0 text-dark" id="valorServiciosAnterior">$0</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-center" style="background-color: #f0f0f0; border: 1px solid #ddd;">
+                  <div class="card-body py-2">
+                    <small class="text-muted d-block">Daños y Faltantes</small>
+                    <h5 class="mb-0 text-dark" id="valorDyFAnterior">N/A</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nuevos Valores (Editables) -->
+            <h6 class="text-success mb-3">✏️ Nuevos Valores de Cobertura</h6>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="nuevoCanon" placeholder="Canon" oninput="formatNumberInput(this); calcularCotizacion();">
+                  <label>Nuevo Canon *</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="nuevaAdmon" placeholder="Administración" oninput="formatNumberInput(this); calcularCotizacion();">
+                  <label>Nueva Administración *</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="nuevosServicios" placeholder="Servicios" oninput="formatNumberInput(this); calcularCotizacion();">
+                  <label>Servicios Públicos *</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="nuevosDyF" placeholder="Daños" oninput="formatNumberInput(this); calcularCotizacion();">
+                  <label>Daños y Faltantes (Opcional)</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <select class="form-select" id="mesesVigencia" onchange="calcularCotizacion();">
+                    <option value="" disabled selected>Seleccione</option>
+                    <option value="6">6 meses</option>
+                    <option value="7">7 meses</option>
+                    <option value="8">8 meses</option>
+                    <option value="9">9 meses</option>
+                    <option value="10">10 meses</option>
+                    <option value="11">11 meses</option>
+                    <option value="12">12 meses</option>
+                  </select>
+                  <label>Vigencia (meses) *</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="date" class="form-control" id="fechaInicioVigencia" onchange="calcularCotizacion();">
+                  <label>Fecha Inicio Vigencia *</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cotizador Integrado -->
+        <div class="card shadow-sm mb-4" style="border-radius: 15px; border: 2px solid #28a745;">
+          <div class="card-header" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="mb-0"><i class="fas fa-calculator me-2"></i>Cotización Estimada</h5>
+            <small>⚠️ NO VÁLIDO PARA PAGAR - Solo referencia</small>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead style="background-color: #152440; color: white;">
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Valor Asegurado</th>
+                    <th>Meses</th>
+                    <th>Tasa</th>
+                    <th>Prima Neta</th>
+                    <th>IVA 19%</th>
+                    <th class="bg-success">Prima a Pagar</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaCotizacion">
+                  <tr>
+                    <td>Canon + Admon</td>
+                    <td id="cotCanonAdmon">$0</td>
+                    <td id="cotMeses">0</td>
+                    <td>3.50%</td>
+                    <td id="cotPrimaNeta1">$0</td>
+                    <td id="cotIva1">$0</td>
+                    <td id="cotTotal1" class="fw-bold">$0</td>
+                  </tr>
+                  <tr>
+                    <td>Servicios Públicos</td>
+                    <td id="cotServicios">$0</td>
+                    <td id="cotMeses2">0</td>
+                    <td>0.00%</td>
+                    <td id="cotPrimaNeta2">$100,000</td>
+                    <td id="cotIva2">$19,000</td>
+                    <td id="cotTotal2" class="fw-bold">$119,000</td>
+                  </tr>
+                  <tr>
+                    <td>Daños y Faltantes</td>
+                    <td id="cotDyF">$0</td>
+                    <td id="cotMeses3">0</td>
+                    <td>5.0%</td>
+                    <td id="cotPrimaNeta3">$0</td>
+                    <td id="cotIva3">$0</td>
+                    <td id="cotTotal3" class="fw-bold">$0</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr style="background-color: #28a745; color: white; font-size: 1.2em;">
+                    <td colspan="6" class="text-end"><strong>VALOR TOTAL ESTIMADO:</strong></td>
+                    <td id="cotizacionTotalFinal" class="fw-bold">$0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SARLAFT y Documentos -->
+        <div class="card shadow-sm mb-4" style="border-radius: 15px;">
+          <div class="card-header" style="background-color: #152440; color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>SARLAFT y Documentos</h5>
+          </div>
+          <div class="card-body">
+            
+            <!-- Estado SARLAFT -->
+            <div class="alert alert-warning d-flex align-items-center justify-content-between" role="alert">
+              <div>
+                <strong>Estado SARLAFT:</strong> 
+                <span id="estadoSarlaftModal" class="badge bg-danger ms-2">VENCIDO</span>
+                <span class="ms-3 text-muted">Última actualización: <span id="fechaSarlaftModal">2018-05-11</span></span>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnActualizarSarlaftModal">
+                <i class="fas fa-sync-alt me-1"></i> Actualizar SARLAFT
+              </button>
+            </div>
+
+            <!-- Carga de Documentos -->
+            <div class="mb-3">
+              <label class="form-label fw-bold"><i class="fas fa-file-upload me-2"></i>Documentos de Identidad (Requeridos) *</label>
+              <div class="alert alert-info mb-2">
+                <i class="fas fa-info-circle me-1"></i>
+                <small>Persona Natural: Copia del documento de identidad (CC/CE). Persona Jurídica: RUT y Cámara de Comercio.</small>
+              </div>
+              <input class="form-control" type="file" id="documentosRenovacion" multiple accept=".pdf,.jpg,.jpeg,.png">
+              <small class="form-text text-muted">Máximo 5 archivos. Tamaño máximo: 1 GB por archivo.</small>
+            </div>
+
+            <!-- Paz y Salvo -->
+            <div class="form-floating mb-3">
+              <select class="form-select" id="pazSalvoModal" required>
+                <option value="" disabled selected>Seleccione</option>
+                <option value="SI">SÍ, está a Paz y Salvo</option>
+                <option value="NO">NO, tiene deudas pendientes</option>
+              </select>
+              <label>¿El inquilino está a Paz y Salvo? *</label>
+            </div>
+
+            <!-- Comentarios Adicionales -->
+            <div class="form-floating">
+              <textarea class="form-control" id="comentariosModal" style="height: 80px;" placeholder="Comentarios"></textarea>
+              <label>Comentarios Adicionales (Opcional)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerta Importante -->
+        <div class="alert alert-danger" role="alert">
+          <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>¡IMPORTANTE!</h5>
+          <p class="mb-0">
+            <strong>SEÑOR PROPIETARIO:</strong> NO puede entregar el inmueble sin contratos firmados por arrendatario y deudores solidarios. 
+            <strong>SIN CONTRATO NO HAY SEGURO.</strong>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer del Modal -->
+      <div class="modal-footer" style="background-color: #f8f9fa; border-radius: 0 0 20px 20px;">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="fas fa-times me-2"></i>Cancelar
+        </button>
+        <button type="button" class="btn btn-success btn-lg" id="btnConfirmarRenovacion">
+          <i class="fas fa-check-circle me-2"></i>Confirmar Renovación
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+{
+    "name": "poliza_vencida_propietario_v2",
+    "language": "es_MX",
+    "category": "MARKETING",
+    "structure": {
+        "header": {
+            "example": "https://res.cloudinary.com/dsr4y9xyl/image/upload/v1760451940/unnamed_1_jrfjkb.jpg",
+            "format": "IMAGE"
+        },
+        "body": {
+            "text": "¡Hola {{1}}! 👋\n\nTu póliza {{2}} para el inmueble en {{3}} ha vencido, y queremos ayudarte a seguir protegiendo lo que más importa. \n\n🔐 Renueva hoy mismo y mantén tu tranquilidad sin complicaciones.\n\nSolo visita nuestra web y haz clic en Renovaciones. Si tienes dudas, escríbenos a renovacionesarrendamiento@segurosbolivar.com o llama al #322. ¡Estamos para ti!",
+            "examples": [
+                "Laura Gómez",
+                "PLZ-45873",
+                "Carrera 15 #45-10"
+            ]
+        },
+        "buttons": [
+            {
+                "type": "URL",
+                "text": "Renovar Póliza",
+                "url": "https://libertador.com.co/cotizaciones/"
+            }
+        ],
+        "type": "TEXT"
+    }
+}
+
+
+{
+    "name": "poliza_proxima_vencer_propietario",
+    "language": "es_MX",
+    "category": "MARKETING",
+    "structure": {
+        "header": {
+            "example": "https://res.cloudinary.com/dsr4y9xyl/image/upload/v1760451940/unnamed_1_jrfjkb.jpg",
+            "format": "IMAGE"
+        },
+        "body": {
+            "text": "¡Hola {{1}}! 👋\n\nTu póliza {{2}} del inmueble ubicado en {{3}} está a punto de vencer. ⏰No esperes a que pase algo, es mejor actuar a tiempo y mantener tu protección vigente.\n\nRenueva fácil desde la página web en el botón Renovaciones. Para cualquier duda, estamos en renovacionesarrendamiento@segurosbolivar.com o en el teléfono #322.",
+            "examples": [
+                "Carlos Martínez",
+                "PLZ-98765",
+                "Calle 80 #20-40"
+            ]
+        },
+        "buttons": [
+            {
+                "type": "URL",
+                "text": "Renovar Ahora",
+                "url": "https://libertador.com.co/cotizaciones/"
+            }
+        ],
+        "type": "TEXT"
+    }
+}
